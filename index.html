@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oh Studio</title>
-<meta name="claude:search" content="Oh Studio는 초등학교 교실에서 큰 화면에 띄워 쓰는 도구 모음입니다. 수업에는 타이머·스톱워치, 랜덤 뽑기(번호 카드와 핀볼), 모둠 편성기, 점수판이 있고, 놀이에는 합이 10이 되게 묶는 텐 박스와 목표 시간에 멈추는 시간 맞히기가 있습니다. 첫 화면에서는 작은 점 하나가 선이 되고 별, 집, 나무로 바뀌며, 끌면 돌아갑니다. 모든 화면이 흰 여백에 가는 선과 주황색 점으로 그려져 있습니다.">
+<meta name="claude:search" content="Oh Studio는 초등학교 교실에서 큰 화면에 띄워 쓰는 도구 모음입니다. 수업에는 타이머·스톱워치, 랜덤 뽑기(번호 카드와 핀볼), 모둠 편성기, 점수판이 있고, 놀이에는 합이 10이 되게 묶는 텐 박스와 목표 시간에 멈추는 시간 맞히기가 있습니다. 첫 화면에서는 작은 점 하나가 선이 되고 별, 집, 나무로 바뀌며, 끌면 돌아갑니다. 기록에는 비밀번호로 여는 개인 메모가 있습니다. 모든 화면이 흰 여백에 가는 선과 주황색 점으로 그려져 있습니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Jost:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light;--ink:#1d2433;--sub:#596273;--line:#d6dae2;--ac:#2458c5;--dot:#e0621b;--serif:'Gowun Batang','Nanum Myeongjo',Batang,serif;--fig:Jost,Futura,'Century Gothic','IBM Plex Sans KR',sans-serif}
@@ -168,7 +168,44 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 .goal{font-size:21px;color:var(--sub)}.goal b{font-size:32px;color:var(--ink)}
 #cMsg{font:400 24px/1.45 var(--serif);letter-spacing:-.04em;min-height:36px;text-align:center;word-break:keep-all}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:90vw;padding:13px 24px;border-radius:26px;background:var(--ink);color:#fff;z-index:9}
-@media(max-width:700px){.wrap{padding:0 16px 32px}#home{margin:0 -16px -32px;height:calc(100vh - 68px);height:calc(100dvh - 68px)}#line{inset:-68px 0 0;height:calc(100% + 68px)}h1{font-size:29px}header{flex-wrap:wrap;gap:4px 10px;padding:12px 0}#nav{order:3;width:100%}#nav:not(:empty){padding-left:0;border:0}#menu a{padding:0 9px}.tiles,#play .tiles{grid-auto-rows:280px}#cards{min-height:380px}.team,#sOut.lots .team{min-height:300px;padding:4px 8px 8px}.team .btns{gap:4px}#wins span{font-size:80px}.clock{min-height:440px}}
+/* 기록 */
+.lock{max-width:340px;margin:clamp(10px,6vh,60px) auto 0;display:flex;flex-direction:column;gap:18px;text-align:center}
+.lock svg{width:104px;margin:0 auto;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round}.lock .d{fill:var(--dot);stroke:none}
+.lock .lab{text-align:left;flex:none}
+#nErr,#aE{color:#b3261e;font-size:16px}#nSt{align-self:center}#nSt.bad{color:#b3261e}#nErr:empty,#aE:empty{display:none}
+#nMenu{justify-content:flex-end;margin:-8px 0 16px}
+.take{display:flex;align-items:center;gap:8px;max-width:640px;margin:0 auto 26px;padding:6px 8px 6px 0;border-bottom:1px solid var(--ink);position:relative}
+.take::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot);flex:none}
+#nNew{flex:1;min-height:50px;padding:0 8px;text-align:left;font:400 21px var(--serif);letter-spacing:-.03em;color:var(--sub);cursor:text}
+.nbar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px;margin-bottom:16px}
+.nbar .lab{flex:0 1 300px}#nLab{margin-bottom:18px}#nLab:empty{display:none}
+#nLab button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:#fff;font-size:15px}
+#nLab button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+#nOut h2{margin:22px 0 10px;font:500 15px 'IBM Plex Sans KR',sans-serif;color:var(--sub)}
+.cols{display:flex;gap:16px;align-items:flex-start}.cols>div{flex:1 1 0;display:flex;flex-direction:column;gap:16px}
+.nt{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--c,#fff);transition:border-color .2s}
+.nt:hover{border-color:var(--ink)}
+.nt.pin::before{content:"";position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.nt .open{display:block;width:100%;padding:18px 18px 6px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.nt .open b{display:block;padding-right:18px;margin-bottom:4px;font:400 21px/1.4 var(--serif);letter-spacing:-.035em}
+.nt .txt{display:-webkit-box;-webkit-line-clamp:12;-webkit-box-orient:vertical;overflow:hidden}
+.nt .it{display:block;padding-left:22px;position:relative}.nt .it::before{content:"";position:absolute;left:1px;top:.42em;width:11px;height:11px;border:1px solid #7b8494;border-radius:50%}
+.nt .it.x{color:var(--sub);text-decoration:line-through}.nt .it.x::before{background:#7b8494}
+.nt .tags{display:block;margin-top:8px;font-size:14px;color:var(--sub)}
+.nt .act{display:flex;flex-wrap:wrap;padding:0 8px 6px}.nt .act button{min-height:44px;padding:0 10px;font-size:14px;color:var(--sub)}.nt .act button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.none{padding:9vh 0;text-align:center;font:400 22px var(--serif);letter-spacing:-.03em;color:var(--sub)}
+dialog{width:min(94vw,600px);max-height:92vh;padding:26px 28px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 24px 70px #1d243333}
+dialog::backdrop{background:#ffffffd0}
+dialog form{display:flex;flex-direction:column;gap:14px}
+#nAsk{width:min(94vw,420px)}#nAsk h2{font:400 26px/1.35 var(--serif);letter-spacing:-.04em}#nAsk .lab{flex:none}
+#eT{border:0;background:none;outline:0;padding:0;font:400 27px/1.4 var(--serif);letter-spacing:-.04em}
+#eB{border:0;background:none;outline:0;padding:0;resize:none;min-height:130px;max-height:46vh;font-size:18px;line-height:1.6}
+#eL{max-height:44vh;overflow:auto}
+.ei{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.ei input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.ei input[type=text]{flex:1;min-height:46px;border:0;background:none;outline:0;font-size:18px}.ei.x input[type=text]{text-decoration:line-through;color:var(--sub)}
+.ei button{width:44px;height:44px;font-size:20px;color:var(--sub)}#eAdd{min-height:46px;color:var(--sub)}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{width:44px;height:44px;border-radius:50%;padding:7px;background:var(--c) content-box;}.sw button::before{content:"";display:block;width:100%;height:100%;border-radius:50%;border:1px solid #aab1bf}.sw button[aria-pressed=true]::before{border:2px solid var(--ink)}
+@media(max-width:700px){.logo{font-size:23px}#menu a{font-size:16px}dialog{padding:20px 16px}.wrap{padding:0 16px 32px}#home{margin:0 -16px -32px;height:calc(100vh - 68px);height:calc(100dvh - 68px)}#line{inset:-68px 0 0;height:calc(100% + 68px)}h1{font-size:29px}header{flex-wrap:wrap;gap:4px 10px;padding:12px 0}#nav{order:3;width:100%}#nav:not(:empty){padding-left:0;border:0}#menu a{padding:0 7px}.tiles,#play .tiles{grid-auto-rows:280px}#cards{min-height:380px}.team,#sOut.lots .team{min-height:300px;padding:4px 8px 8px}.team .btns{gap:4px}#wins span{font-size:80px}.clock{min-height:440px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -176,7 +213,7 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 <div class="wrap" id="wrap">
 <header>
 <a class="logo" href="#home">Oh Studio</a>
-<nav id="menu" aria-label="주요 메뉴"><a href="#class">수업</a><a href="#play">놀이</a></nav>
+<nav id="menu" aria-label="주요 메뉴"><a href="#class">수업</a><a href="#play">놀이</a><a href="#notes">기록</a></nav>
 <nav id="nav" aria-label="도구"></nav>
 <div class="icons">
 <a id="tRun" href="#timer" hidden></a>
@@ -284,6 +321,38 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 <div class="chips" id="cLog"></div>
 </div>
 </main>
+
+<main id="notes" hidden>
+<form id="nLock" class="lock">
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"></circle><path d="M60 60V84"></path><circle class="d" cx="60" cy="54" r="8"></circle></svg>
+<h1 id="nLT">기록</h1><p id="nLD" class="note"></p>
+<input type="text" name="username" value="Oh Studio 기록" autocomplete="username" hidden>
+<label class="lab">비밀번호<input id="nPw" type="password" autocomplete="current-password" required></label>
+<label class="lab" id="nPw2L">비밀번호 한 번 더<input id="nPw2" type="password" autocomplete="new-password"></label>
+<p id="nErr" role="alert"></p>
+<button class="go" id="nOpen">열기</button>
+</form>
+<div id="nApp" hidden>
+<div class="head"><h1>기록</h1><div class="btns"><span class="note" id="nSt" role="status"></span><button type="button" class="sec" id="nMenuB" aria-expanded="false" aria-controls="nMenu">설정</button><button type="button" class="sec" id="nLockB">잠그기</button></div></div>
+<div class="btns" id="nMenu" hidden><button type="button" class="sec" id="nSave">백업 파일 저장</button><button type="button" class="sec" id="nLoad">백업 파일 불러오기</button><button type="button" class="sec" id="nChg">비밀번호 바꾸기</button></div>
+<div class="take"><button type="button" id="nNew">메모 작성…</button><button type="button" class="sec" id="nNewL">체크리스트</button></div>
+<div class="nbar"><div class="seg" id="nTab"><button type="button" data-v="on">메모</button><button type="button" data-v="arch">보관</button><button type="button" data-v="trash">휴지통</button></div><label class="lab"><input id="nQ" type="search" placeholder="메모 검색" aria-label="메모 검색" autocomplete="off"></label></div>
+<div class="chips" id="nLab"></div>
+<div id="nOut"></div>
+</div>
+<dialog id="nEd" aria-label="메모 고치기"><form method="dialog">
+<input id="eT" placeholder="제목" aria-label="제목" autocomplete="off">
+<textarea id="eB" placeholder="떠오른 생각을 적어 보세요" aria-label="내용" rows="5"></textarea>
+<div id="eL"></div>
+<label class="lab">라벨 (쉼표로 구분)<input id="eG" autocomplete="off" list="eGs"></label><datalist id="eGs"></datalist>
+<div class="sw" id="eC" role="group" aria-label="메모 색"></div>
+<div class="btns"><button type="button" class="sec" id="ePin"></button><button type="button" class="sec" id="eKind"></button><button type="button" class="sec" id="eArch"></button><button type="button" class="sec" id="eDel">삭제</button><button class="go" id="eOk">완료</button></div>
+</form></dialog>
+<dialog id="nAsk" aria-labelledby="aT"><form id="aF"><h2 id="aT"></h2><p class="note" id="aD"></p>
+<label class="lab" id="aL1"><span></span><input id="aP" type="password" autocomplete="off"></label><label class="lab" id="aL2">한 번 더<input id="aP2" type="password" autocomplete="off"></label>
+<p id="aE" role="alert"></p><div class="btns"><button type="button" class="sec" id="aNo">취소</button><button class="go" id="aOk"></button></div></form></dialog>
+<input type="file" id="nFile" accept=".json,application/json" hidden>
+</main>
 </div>
 <fieldset class="people" id="people" aria-label="참가자">
 <div class="seg" data-k="ptype"><button type="button" data-v="num">번호</button><button type="button" data-v="name">이름</button></div>
@@ -293,6 +362,156 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 <p class="note" id="pCnt"></p>
 </fieldset>
 <div id="toast" role="status" hidden></div>
+<script>
+/* ==== 기록 ====
+   메모는 이 브라우저 안에서 암호화(AES-GCM)한 뒤에만 Firebase로 보낸다. 메모 열쇠는 비밀번호로 만든 열쇠(PBKDF2)로 감싸 두므로
+   이 코드를 읽거나 저장된 값을 꺼내 보아도 비밀번호 없이는 내용을 알 수 없다. 비밀번호 자체는 어디에도 저장하거나 보내지 않는다.
+   아래 key는 어느 Firebase인지 알려 주는 공개 값이다. 읽고 쓰는 권한은 Firebase 규칙이 정한 계정 하나에만 있다. */
+const CLOUD={key:'AIzaSyAh5At6XWfhsQ7UpRmzlys6ScKIVjSt8nA',db:'https://oh-studio-ed538-default-rtdb.asia-southeast1.firebasedatabase.app'},MAIL='notes@oh-studio.example',AUTH='https://identitytoolkit.googleapis.com/v1/accounts:',TOKEN='https://securetoken.googleapis.com/v1/token';
+window.notesView=(()=>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const WAIT='oh-notes-wait',ITER=600000,COLOR=['','#fbe6d9','#f6efcd','#e2efdc','#d9edec','#dfe8f9','#ebe3f5','#eceef1'],NAME=['흰색','살구색','노란색','연두색','청록색','하늘색','보라색','회색'];
+const enc=new TextEncoder(),b64=u=>{let s='';for(const c of new Uint8Array(u))s+=String.fromCharCode(c);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+/* key: 메모 열쇠, ses: 로그인 표. 둘 다 이 화면의 기억에만 있고 잠그면 버린다 */
+let key=null,raw=null,ses=null,notes=[],tab='on',label='',shown=false,seen=0,epoch=0,ed=null,fresh=false,busy=false,es=null,retry=0,ready=null;
+const st=(t,bad)=>{$('nSt').textContent=t;$('nSt').classList.toggle('bad',!!bad)};
+
+/* ---- 암호 ---- */
+const aes=(r,u)=>crypto.subtle.importKey('raw',r,'AES-GCM',false,u);
+const seal=async(k,bytes)=>{const iv=rnd(12);return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,bytes))}};
+const unseal=(k,v)=>crypto.subtle.decrypt({name:'AES-GCM',iv:un(v.iv)},k,un(v.ct));
+const pbk=async(pw,salt,iter)=>new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},await crypto.subtle.importKey('raw',enc.encode(pw.normalize('NFC')),'PBKDF2',false,['deriveBits']),256));
+/* 로그인에 쓰는 값과 열쇠를 감싸는 값은 소금이 달라서, 하나를 알아도 다른 하나를 알 수 없다 */
+const loginOf=async pw=>b64(await pbk(pw,enc.encode('oh-studio-notes-login'),ITER));
+const wrap=async(pw,r)=>{const s=rnd(16);return{salt:b64(s),iter:ITER,...await seal(await aes(await pbk(pw,s,ITER),['encrypt']),r)}};
+const unwrap=async(pw,w)=>{if(!(w.iter>=100000&&w.iter<=5000000))throw 0;return new Uint8Array(await unseal(await aes(await pbk(pw,un(w.salt),w.iter),['decrypt']),w))};
+const openNote=async(k,id,v)=>{const n=JSON.parse(new TextDecoder().decode(await unseal(k,v)));if(n.id!==id)throw 0;return n};
+
+/* ---- Firebase ---- */
+const post=async(u,b)=>{const form=b instanceof URLSearchParams,r=await fetch(u+'?key='+CLOUD.key,{method:'POST',headers:form?{}:{'Content-Type':'application/json'},body:form?b:JSON.stringify(b)}),j=await r.json().catch(()=>({}));if(!r.ok)throw{code:String(j.error?.message||r.status)};return j};
+const session=j=>({id:j.idToken||j.id_token,re:j.refreshToken||j.refresh_token,until:Date.now()+(+(j.expiresIn||j.expires_in)-300)*1000});
+const login=async(how,password)=>session(await post(AUTH+how,{email:MAIL,password,returnSecureToken:true}));
+const token=async s=>{if(Date.now()>s.until)Object.assign(s,session(await post(TOKEN,new URLSearchParams({grant_type:'refresh_token',refresh_token:s.re}))));return s.id};
+const db=async(path,s,o)=>{const r=await fetch(`${CLOUD.db}/${path}.json?auth=${s?await token(s):''}`,o);if(!r.ok)throw{code:'db'+r.status};return r.json()};
+const put=(path,s,v)=>db(path,s,{method:'PUT',body:JSON.stringify(v)});
+
+/* ---- 보내기: 고친 메모는 암호로 바꿔 대기 칸에 두고, 서버가 받았다고 하면 지운다. 인터넷이 끊겨도 남아 있다가 다음에 보낸다 ---- */
+const waiting=()=>{try{return JSON.parse(localStorage.getItem(WAIT))||{}}catch(e){return{}}},setWait=w=>Object.keys(w).length?localStorage.setItem(WAIT,JSON.stringify(w)):localStorage.removeItem(WAIT);
+let hot=new Map,timer=0,again=0,chain=Promise.resolve();
+const touch=n=>{n.up=Math.max(Date.now(),(n.up||0)+1);hot.set(n.id,n);st('저장 중…');clearTimeout(timer);timer=setTimeout(flush,400)};
+const flush=()=>{clearTimeout(timer);const k=key,s=ses,l=[...hot.values()].map(n=>({id:n.id,up:n.up,s:JSON.stringify(n)}));hot.clear();if(!k||!s)return chain;
+  return chain=chain.then(async()=>{for(const n of l){const v={up:n.up,...await seal(k,enc.encode(n.s))},w=waiting();w[n.id]=v;setWait(w)}await send(s)}).catch(()=>held(s))};
+const send=async s=>{for(const[id,v]of Object.entries(waiting())){await put('box/n/'+id,s,v);const w=waiting();if(w[id]&&w[id].iv===v.iv){delete w[id];setWait(w)}}if(ses===s&&!hot.size)st('저장됨')};
+const resend=()=>{const s=ses;if(s&&Object.keys(waiting()).length)chain=chain.then(()=>send(s)).catch(()=>held(s))};
+const held=s=>{if(ses!==s)return;st('인터넷이 연결되면 저장할게요',true);clearTimeout(again);again=setTimeout(resend,10000)};
+addEventListener('beforeunload',e=>{if(hot.size)flush();if(key&&(hot.size||Object.keys(waiting()).length))e.preventDefault()});
+
+/* ---- 받기: 다른 기기에서 고친 메모를 바로 받는다. 같은 메모는 나중에 고친 쪽이 남는다 ---- */
+const take=async all=>{const k=key;let ch=0;for(const[id,v]of Object.entries(all||{})){const o=notes.find(n=>n.id===id);if(!v||o&&o.up>=v.up)continue;let n;try{n=await openNote(k,id,v)}catch(e){continue}if(key!==k)return;
+    const c=notes.find(x=>x.id===id);if(c&&c.up>=n.up)continue;if(ed&&ed.id===id&&!fresh){late=true}else if(c)notes[notes.indexOf(c)]=n;else notes.push(n);ch=1}if(ch&&key===k&&!ed)draw()};
+let late=false;
+const pull=async()=>{const s=ses;if(!s)return;try{const a=await db('box/n',s);if(ses===s)await take(a)}catch(e){}resend()};
+const listen=async()=>{const s=ses;clearTimeout(retry);es?.close();es=null;if(!s)return;try{const t=await token(s);if(ses!==s)return;const e=es=new EventSource(`${CLOUD.db}/box/n.json?auth=${t}`);
+    const on=m=>{if(es!==e)return;const{path,data}=JSON.parse(m.data),id=path.slice(1);take(id?{[id]:data}:data)};e.addEventListener('put',on);e.addEventListener('patch',on);
+    const drop=()=>{if(es===e){e.close();es=null;retry=setTimeout(()=>{pull();listen()},15000)}};e.addEventListener('auth_revoked',()=>{if(es===e){s.until=0;listen()}});e.addEventListener('cancel',drop);e.onerror=drop}
+  catch(x){if(ses===s)retry=setTimeout(()=>{pull();listen()},15000)}};
+addEventListener('online',()=>{pull();if(!es)listen()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses){pull();if(!es)listen()}});
+
+/* ---- 잠금 ---- */
+const say=t=>$('nErr').textContent=t;
+const face=()=>{$('nLock').hidden=!!key;$('nApp').hidden=!key;if(key)return;const neu=ready===false;
+  $('nLD').textContent=neu?'처음이에요. 쓰실 비밀번호를 정해 주세요. 잊으면 되찾을 수 없어요':'비밀번호를 넣어야 열려요';$('nPw2L').hidden=!neu;$('nPw2').required=neu;$('nPw').autocomplete=neu?'new-password':'current-password';$('nOpen').textContent=neu?'비밀번호 정하고 시작':'열기';say('');$('nPw').value=$('nPw2').value='';if(shown)$('nPw').focus({preventScroll:true})};
+const hello=async()=>{if(ready===null)try{const r=await db('ready')===true;if(ready===null){ready=r;if(!r&&!key&&!$('nPw').value)face()}}catch(e){if(!key)say('인터넷 연결을 확인해 주세요')}};
+const lock=()=>{if(ed)close();for(const d of[$('nEd'),$('nAsk')])if(d.open)d.close();if(hot.size)flush();es?.close();es=null;clearTimeout(retry);key=raw=ses=null;notes=[];label='';$('nQ').value='';$('nOut').textContent=$('nLab').textContent=$('eL').textContent=$('eGs').textContent='';$('eT').value=$('eB').value=$('eG').value='';$('nMenu').hidden=true;$('nMenuB').setAttribute('aria-expanded',false);epoch++;face()};
+const weak=(a,b)=>a.length<8?'비밀번호는 8자 이상으로 정해 주세요':a!==b?'두 비밀번호가 서로 달라요':'';
+const why=e=>{const c=e&&e.code||'';return/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(c)?'비밀번호가 맞지 않아요':/TOO_MANY/.test(c)?'여러 번 틀려서 잠시 막혔어요. 몇 분 뒤에 다시 해 주세요':/EMAIL_EXISTS/.test(c)?'이미 정한 비밀번호가 있어요. 그 비밀번호를 넣어 주세요':!crypto.subtle?'이 브라우저에서는 기록을 열 수 없어요':e instanceof TypeError?'인터넷 연결을 확인해 주세요':'열지 못했어요. 잠시 뒤에 다시 해 주세요'};
+/* 처음: 계정과 메모 열쇠를 만든다. 도중에 끊겼으면 같은 비밀번호로 이어서 만든다 */
+const enter=async(pw,neu)=>{const p=await loginOf(pw);let s;if(neu)try{s=await login('signUp',p)}catch(e){if(!/EMAIL_EXISTS/.test(e.code))throw e;try{s=await login('signInWithPassword',p)}catch(x){ready=true;throw e}}else s=await login('signInWithPassword',p);
+  const box=await db('box',s)||{};let r=null;for(const w of[box.k,box.k2])if(w&&!r)try{r=await unwrap(pw,w)}catch(e){}
+  if(!r){if(box.k||box.n)throw{code:'key'};r=rnd(32);await put('box/k',s,await wrap(pw,r))}
+  await put('ready',s,true);ready=true;return{s,r,all:box.n||{}}};
+$('nLock').onsubmit=async e=>{e.preventDefault();if(busy)return;const pw=$('nPw').value,neu=ready===false,me=++epoch;if(neu){const w=weak(pw,$('nPw2').value);if(w)return say(w)}
+  busy=true;$('nOpen').disabled=true;say('');
+  try{await chain;const{s,r,all}=await enter(pw,neu),k=await aes(r,['encrypt','decrypt']);if(me!==epoch||!shown)return;
+    /* 지난번에 보내지 못한 것 가운데 서버보다 새것만 남긴다 */
+    const w=waiting();for(const id in w)if(all[id]&&all[id].up>=w[id].up)delete w[id];else all[id]=w[id];setWait(w);
+    const l=(await Promise.all(Object.entries(all).map(([id,v])=>openNote(k,id,v).catch(()=>null)))).filter(Boolean);if(me!==epoch||!shown)return;
+    key=k;raw=r;ses=s;notes=l;seen=Date.now();tab='on';st('');face();draw();const old=Date.now()-30*864e5;notes.filter(x=>x.trash&&x.trash<old).forEach(kill);resend();listen()}
+  catch(x){if(me===epoch){if(ready&&neu)face();say(why(x));$('nPw').select()}}
+  finally{busy=false;$('nOpen').disabled=false}};
+$('nLockB').onclick=()=>lock();
+for(const t of['pointerdown','keydown','input'])addEventListener(t,()=>seen=Date.now(),true);
+setInterval(()=>{if(key&&Date.now()-seen>6e5)lock()},5000);
+
+/* ---- 목록 ---- */
+const kill=n=>{for(const k in n)if(k!=='id'&&k!=='up')delete n[k];n.del=1;touch(n)};
+const make=(o={})=>({id:crypto.randomUUID(),t:'',b:'',items:null,c:0,pin:false,arch:false,trash:0,tags:[],at:Date.now(),up:Date.now(),...o});
+const where=n=>n.trash?'trash':n.arch?'arch':'on';
+const card=n=>{const w=where(n),it=n.items||[],bt=(a,t)=>`<button type="button" data-a="${a}">${t}</button>`;
+  return`<article class="nt${n.pin&&w==='on'?' pin':''}" data-id="${esc(n.id)}" style="--c:${COLOR[n.c]||'#fff'}"><button type="button" class="open" data-a="open">${n.t?`<b>${esc(n.t)}</b>`:''}${n.items?it.slice(0,9).map(i=>`<span class="it${i.d?' x':''}">${esc(i.x)||' '}</span>`).join('')+(it.length>9?`<span class="tags">외 ${it.length-9}개</span>`:''):n.b?`<span class="txt">${esc(n.b)}</span>`:''}${n.tags.length?`<span class="tags">${n.tags.map(x=>'#'+esc(x)).join(' ')}</span>`:''}</button><div class="act">${w==='trash'?bt('back','되살리기')+bt('kill','완전히 삭제'):(w==='on'?bt('pin',n.pin?'고정 풀기':'고정'):'')+bt('arch',n.arch?'보관 풀기':'보관')+bt('copy','복사본')+bt('del','삭제')}</div></article>`};
+const wall=(l,el)=>{const c=Math.max(1,Math.min(4,Math.floor(((el.clientWidth||innerWidth-32)+16)/270))),d=document.createElement('div');d.className='cols';d.innerHTML='<div></div>'.repeat(c);el.append(d);const k=[...d.children],h=k.map(()=>0);for(const n of l){const i=h.indexOf(Math.min(...h));k[i].insertAdjacentHTML('beforeend',card(n));h[i]+=k[i].lastChild.offsetHeight+16}};
+const draw=()=>{if(!key)return;const live=notes.filter(n=>!n.del),mine=live.filter(n=>where(n)===tab),tags=[...new Set(live.filter(n=>!n.trash).flatMap(n=>n.tags))].sort((a,b)=>a.localeCompare(b,'ko'));if(label&&!tags.includes(label))label='';
+  for(const b of $('nTab').children)b.setAttribute('aria-pressed',b.dataset.v===tab);
+  $('nLab').innerHTML=tags.length&&tab!=='trash'?['',...tags].map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===label}">${t?'#'+esc(t):'전체'}</button>`).join(''):'';
+  const q=$('nQ').value.trim().toLowerCase(),l=mine.filter(n=>(tab==='trash'||!label||n.tags.includes(label))&&(!q||[n.t,n.b,...(n.items||[]).map(i=>i.x),...n.tags].join('\n').toLowerCase().includes(q))).sort((a,b)=>tab==='trash'?b.trash-a.trash:b.at-a.at);
+  const o=$('nOut');o.textContent='';const head=t=>{const h=document.createElement('h2');h.textContent=t;o.append(h)};
+  if(!l.length){const p=document.createElement('p');p.className='none';p.textContent=q||label?'찾는 메모가 없어요':tab==='on'?'첫 생각을 적어 보세요':tab==='arch'?'보관한 메모가 없어요':'휴지통이 비어 있어요';o.append(p);return}
+  const p=tab==='on'?l.filter(n=>n.pin):[],r=l.filter(n=>!p.includes(n));if(tab==='trash')head('휴지통의 메모는 30일 뒤에 지워져요');if(p.length){head('고정한 메모');wall(p,o)}if(r.length){if(p.length)head('다른 메모');wall(r,o)}};
+$('nTab').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.v;draw()}};
+$('nLab').onclick=e=>{const b=e.target.closest('button');if(b){label=b.dataset.t;draw()}};
+$('nQ').oninput=draw;let wide=0;new ResizeObserver(()=>{const w=$('nOut').clientWidth;if(w&&w!==wide){wide=w;draw()}}).observe($('nOut'));
+$('nOut').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const n=notes.find(x=>x.id===b.closest('.nt').dataset.id),a=b.dataset.a;if(!n)return;
+  if(a==='open'){if(n.trash)return;return open(n)}
+  if(a==='pin')n.pin=!n.pin;if(a==='arch'){n.arch=!n.arch;n.pin=false}if(a==='del')n.trash=Date.now();if(a==='back')n.trash=0;
+  if(a==='copy'){const c=make({t:n.t,b:n.b,items:n.items&&n.items.map(i=>({...i})),c:n.c,tags:[...n.tags]});notes.push(c)}
+  if(a==='kill'){if(!await ask({t:'완전히 삭제할까요?',d:'이 메모는 되살릴 수 없어요.',ok:'삭제'}))return;kill(n)}else touch(n);draw()};
+
+/* ---- 메모 고치기 ---- */
+const fit=()=>{const b=$('eB');b.style.height='auto';b.style.height=b.scrollHeight+4+'px'};
+const row=(i,k)=>`<div class="ei${i.d?' x':''}" data-k="${k}"><input type="checkbox" aria-label="끝냄"${i.d?' checked':''}><input type="text" aria-label="할 일" value="${esc(i.x)}"><button type="button" aria-label="이 줄 지우기">×</button></div>`;
+const list=f=>{$('eL').innerHTML=ed.items.map(row).join('')+'<button type="button" id="eAdd">+ 항목 추가</button>';if(f!=null)$('eL').querySelector(`[data-k="${f}"] input[type=text]`)?.focus()};
+const side=()=>{const l=!!ed.items;$('eB').hidden=l;$('eL').hidden=!l;$('ePin').textContent=ed.pin?'고정 풀기':'고정';$('eKind').textContent=l?'글로 바꾸기':'체크리스트로';$('eArch').textContent=ed.arch?'보관 풀기':'보관';$('nEd').style.background=COLOR[ed.c]||'#fff';for(const[i,b]of[...$('eC').children].entries())b.setAttribute('aria-pressed',i===ed.c)};
+$('eC').innerHTML=COLOR.map((c,i)=>`<button type="button" aria-label="${NAME[i]}" style="--c:${c||'#fff'}"></button>`).join('');
+const open=(n,neu)=>{ed=n;fresh=!!neu;$('eT').value=n.t;$('eB').value=n.b;$('eG').value=n.tags.join(', ');$('eGs').innerHTML=[...new Set(notes.filter(x=>!x.del).flatMap(x=>x.tags))].map(t=>`<option value="${esc(t)}">`).join('');if(n.items)list();side();$('nEd').showModal();fit();n.items?$('eL').querySelector('input[type=text]')?.focus():$('eB').focus()};
+const start=items=>open(make({items,tags:label?[label]:[]}),true);
+/* 새 메모는 무언가 적었을 때 비로소 목록에 들어간다 */
+const mark=()=>{if(!ed)return;if(fresh){notes.push(ed);fresh=false}touch(ed)};
+const close=()=>{const n=ed;if(!n)return;ed=null;if(n.items){const k=n.items.filter(i=>i.x.trim());if(k.length!==n.items.length)n.items=k}if(!fresh&&!n.del&&!n.t.trim()&&!n.b.trim()&&!(n.items&&n.items.length))kill(n);fresh=false;draw();if(late){late=false;pull()}};
+$('nNew').onclick=()=>start(null);$('nNewL').onclick=()=>start([{x:'',d:false}]);
+$('nEd').addEventListener('close',close);$('nEd').addEventListener('pointerdown',e=>{if(e.target!==$('nEd'))return;const r=$('nEd').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('nEd').close()});
+$('eT').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ed.items?$('eL').querySelector('input[type=text]')?.focus():$('eB').focus()}};
+$('eG').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+$('eT').oninput=()=>{ed.t=$('eT').value;mark()};$('eB').oninput=()=>{ed.b=$('eB').value;fit();mark()};
+$('eG').oninput=()=>{ed.tags=[...new Set($('eG').value.split(',').map(s=>s.trim().replace(/^#/,'').slice(0,20)).filter(Boolean))].slice(0,10);mark()};
+$('eC').onclick=e=>{const i=[...$('eC').children].indexOf(e.target.closest('button'));if(i>=0){ed.c=i;side();if(!fresh)mark()}};
+$('eL').addEventListener('input',e=>{const d=e.target.closest('.ei');if(!d)return;const i=ed.items[d.dataset.k];if(e.target.type==='checkbox'){i.d=e.target.checked;d.classList.toggle('x',i.d)}else i.x=e.target.value;mark()});
+$('eL').onkeydown=e=>{const d=e.target.closest('.ei');if(!d||e.target.type!=='text'||e.isComposing)return;const k=+d.dataset.k;if(e.key==='Enter'){e.preventDefault();ed.items.splice(k+1,0,{x:'',d:false});list(k+1)}else if(e.key==='Backspace'&&!e.target.value&&ed.items.length>1){e.preventDefault();ed.items.splice(k,1);if(!fresh)mark();list(Math.max(0,k-1))}};
+$('eL').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='eAdd'){ed.items.push({x:'',d:false});return list(ed.items.length-1)}ed.items.splice(+b.parentNode.dataset.k,1);if(!fresh)mark();list()};
+$('eKind').onclick=()=>{if(ed.items){ed.b=ed.items.map(i=>i.x).join('\n');ed.items=null;$('eB').value=ed.b}else{ed.items=(ed.b||'').split('\n').filter((x,i,a)=>x.trim()||a.length===1).map(x=>({x,d:false}));if(!ed.items.length)ed.items=[{x:'',d:false}];ed.b='';$('eB').value='';list(0)}side();if(!ed.items){fit();$('eB').focus()}if(!fresh)mark()};
+$('ePin').onclick=()=>{ed.pin=!ed.pin;if(ed.pin)ed.arch=false;side();if(!fresh)mark()};
+$('eArch').onclick=()=>{ed.arch=!ed.arch;ed.pin=false;if(!fresh)mark();$('nEd').close()};
+$('eDel').onclick=()=>{if(!fresh){ed.trash=Date.now();mark()}$('nEd').close()};
+
+/* ---- 설정: 백업과 비밀번호 ---- */
+let done=null;
+const ask=o=>new Promise(res=>{done?.(null);done=res;$('aT').textContent=o.t;$('aD').textContent=o.d;$('aL1').hidden=!o.pw;$('aL1').firstChild.textContent=o.pw||'';$('aL2').hidden=!o.two;$('aOk').textContent=o.ok;$('aE').textContent='';$('aP').value=$('aP2').value='';$('aP').required=!!o.pw;
+  $('aF').onsubmit=async e=>{e.preventDefault();const p=$('aP').value;if(o.two){const w=weak(p,$('aP2').value);if(w)return $('aE').textContent=w}
+    if(o.run){$('aOk').disabled=true;const w=await o.run(p);$('aOk').disabled=false;if(w)return $('aE').textContent=w}done=null;$('nAsk').close();res(true)};
+  $('nAsk').showModal()});
+$('aNo').onclick=()=>$('nAsk').close();$('nAsk').addEventListener('close',()=>{$('aP').value=$('aP2').value='';const d=done;done=null;d?.(null)});
+$('nMenuB').onclick=()=>{const h=$('nMenu').hidden=!$('nMenu').hidden;$('nMenuB').setAttribute('aria-expanded',!h)};
+$('nSave').onclick=async()=>{st('백업 파일을 만드는 중…');try{await flush();const b=await db('box',ses),d=new Date(),u=URL.createObjectURL(new Blob([JSON.stringify({app:'oh-studio-notes',v:2,...b})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`oh-studio-기록-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);st('백업 파일도 비밀번호가 있어야 열려요')}catch(e){st('백업하지 못했어요. 인터넷 연결을 확인해 주세요',true)}};
+$('nLoad').onclick=()=>$('nFile').click();
+$('nFile').onchange=async()=>{const f=$('nFile').files[0];$('nFile').value='';if(!f||!key)return;let v=null;try{v=JSON.parse(await f.text())}catch(e){}
+  if(!v||v.app!=='oh-studio-notes'||!v.k)return st('기록 백업 파일이 아니에요',true);const k0=key;
+  await ask({t:'백업 불러오기',d:'지금 메모에 백업의 메모를 합쳐요. 같은 메모는 나중에 고친 것이 남아요.',pw:'백업할 때 쓰던 비밀번호',ok:'불러오기',run:async p=>{let k=null;for(const w of[v.k,v.k2])if(w&&!k)try{k=await aes(await unwrap(p,w),['decrypt'])}catch(e){}if(!k)return'비밀번호가 맞지 않아요';
+    for(const[id,x]of Object.entries(v.n||{})){let n;try{n=await openNote(k,id,x)}catch(e){continue}if(key!==k0)return'';const o=notes.find(y=>y.id===id);if(o&&o.up>=n.up)continue;if(o)notes[notes.indexOf(o)]=n;else notes.push(n);touch(n)}draw()}})};
+/* 새 비밀번호로 감싼 열쇠를 먼저 올려 두므로, 바꾸는 도중에 끊겨도 옛것이든 새것이든 로그인되는 비밀번호로 열린다 */
+$('nChg').onclick=()=>ask({t:'비밀번호 바꾸기',d:'모든 기기에서 새 비밀번호를 쓰게 돼요. 전에 저장한 백업 파일은 예전 비밀번호로 열려요.',pw:'새 비밀번호',two:true,ok:'바꾸기',run:async p=>{const s=ses,r=raw;try{await flush();const w=await wrap(p,r);await put('box/k2',s,w);const j=await post(AUTH+'update',{idToken:await token(s),password:await loginOf(p),returnSecureToken:true});Object.assign(s,j.idToken?session(j):await login('signInWithPassword',await loginOf(p)));await put('box/k',s,w).catch(()=>{});if(ses===s){listen();st('비밀번호를 바꿨어요')}}catch(e){return/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED/.test(e&&e.code)?'잠갔다가 다시 연 뒤에 바꿔 주세요':'바꾸지 못했어요. 인터넷 연결을 확인해 주세요'}}});
+
+return on=>{shown=on;if(on){face();hello()}else if(key)lock();else{epoch++;$('nPw').value=$('nPw2').value=''}};
+})();
+</script>
 <script>
 {
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -646,14 +865,14 @@ sc.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const u=e
 /* ---- 화면 이동 ---- */
 const V={timer:'타이머',draw:'랜덤 뽑기',groups:'모둠 편성기',score:'점수판',tenbox:'텐 박스',chrono:'시간 맞히기'},LIST={class:['timer','draw','groups','score'],play:['tenbox','chrono']};let view='';
 const route=()=>{
-  const v=location.hash.slice(1),next=V[v]||LIST[v]?v:'home';if(next===view)return;
-  if(view==='draw')stopDraw();if(view==='tenbox')xPause();if(view==='chrono'&&cFrom)cReset();
+  const v=location.hash.slice(1),next=V[v]||LIST[v]||v==='notes'?v:'home';if(next===view)return;
+  if(view==='draw')stopDraw();if(view==='notes')notesView(false);if(view==='tenbox')xPause();if(view==='chrono'&&cFrom)cReset();
   view=next;const kind=LIST[view]?view:Object.keys(LIST).find(k=>LIST[k].includes(view));all('main').forEach(m=>m.hidden=m.id!==view);$('wrap').className='wrap'+(kind==='play'?' play':'');
-  all('#menu a').forEach(a=>a.hash==='#'+kind?a.setAttribute('aria-current',LIST[view]?'page':'true'):a.removeAttribute('aria-current'));
+  all('#menu a').forEach(a=>a.hash==='#'+(kind||view)?a.setAttribute('aria-current',V[view]?'true':'page'):a.removeAttribute('aria-current'));
   $('nav').innerHTML=!V[view]?'':LIST[kind].map(k=>`<a href="#${k}"${k===view?' aria-current="page"':''}>${V[k]}</a>`).join('');
   document.querySelector('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});
   document.querySelector(`#${view} .slot`)?.append($('people'));$('people').hidden=view!=='draw'&&view!=='groups';
-  if(view==='draw')drawReset();if(view==='groups'){pick=null;gShow()}if(view==='score')sShow();if(view==='tenbox'&&!X.on)xReady();if(view==='chrono')cReset();tShow();scrollTo(0,0);lineOn(view==='home');
+  if(view==='draw')drawReset();if(view==='groups'){pick=null;gShow()}if(view==='score')sShow();if(view==='tenbox'&&!X.on)xReady();if(view==='chrono')cReset();tShow();scrollTo(0,0);lineOn(view==='home');if(view==='notes')notesView(true);
 };
 addEventListener('hashchange',route);
 sync();icon();showPeople();on.tMode();wShow();route();wTick();
