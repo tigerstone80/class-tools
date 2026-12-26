@@ -187,6 +187,7 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 .nt:hover{border-color:var(--ink)}
 .nt.pin::before{content:"";position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--dot)}
 .nt .open{display:block;width:100%;padding:18px 18px 6px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.nt .open{cursor:pointer}.nt a,#eU a{color:#2458c5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}#eU{display:flex;flex-direction:column;max-height:20vh;overflow:auto}#eU:empty{display:none}#eU a{flex:none;min-height:44px;padding:9px 0;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#eU a::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:var(--dot)}
 .nt .open b{display:block;padding-right:18px;margin-bottom:4px;font:400 21px/1.4 var(--serif);letter-spacing:-.035em}
 .nt .txt{display:-webkit-box;-webkit-line-clamp:12;-webkit-box-orient:vertical;overflow:hidden}
 .nt .it{display:block;padding-left:22px;position:relative}.nt .it::before{content:"";position:absolute;left:1px;top:.42em;width:11px;height:11px;border:1px solid #7b8494;border-radius:50%}
@@ -344,6 +345,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <input id="eT" placeholder="제목" aria-label="제목" autocomplete="off">
 <textarea id="eB" placeholder="떠오른 생각을 적어 보세요" aria-label="내용" rows="5"></textarea>
 <div id="eL"></div>
+<div id="eU" aria-label="메모 속 링크"></div>
 <label class="lab">라벨 (쉼표로 구분)<input id="eG" autocomplete="off" list="eGs"></label><datalist id="eGs"></datalist>
 <div class="sw" id="eC" role="group" aria-label="메모 색"></div>
 <div class="btns"><button type="button" class="sec" id="ePin"></button><button type="button" class="sec" id="eKind"></button><button type="button" class="sec" id="eArch"></button><button type="button" class="sec" id="eDel">삭제</button><button class="go" id="eOk">완료</button></div>
@@ -422,7 +424,7 @@ const say=t=>$('nErr').textContent=t;
 const face=()=>{$('nLock').hidden=!!key;$('nApp').hidden=!key;if(key)return;const neu=ready===false;
   $('nLD').textContent=neu?'처음이에요. 쓰실 비밀번호를 정해 주세요. 잊으면 되찾을 수 없어요':'비밀번호를 넣어야 열려요';$('nPw2L').hidden=!neu;$('nPw2').required=neu;$('nPw').autocomplete=neu?'new-password':'current-password';$('nOpen').textContent=neu?'비밀번호 정하고 시작':'열기';say('');$('nPw').value=$('nPw2').value='';if(shown)$('nPw').focus({preventScroll:true})};
 const hello=async()=>{if(ready===null)try{const r=await db('ready')===true;if(ready===null){ready=r;if(!r&&!key&&!$('nPw').value)face()}}catch(e){if(!key)say('인터넷 연결을 확인해 주세요')}};
-const lock=()=>{if(ed)close();for(const d of[$('nEd'),$('nAsk')])if(d.open)d.close();if(hot.size)flush();es?.close();es=null;clearTimeout(retry);key=raw=ses=null;notes=[];label='';$('nQ').value='';$('nOut').textContent=$('nLab').textContent=$('eL').textContent=$('eGs').textContent='';$('eT').value=$('eB').value=$('eG').value='';$('nMenu').hidden=true;$('nMenuB').setAttribute('aria-expanded',false);epoch++;face()};
+const lock=()=>{if(ed)close();for(const d of[$('nEd'),$('nAsk')])if(d.open)d.close();if(hot.size)flush();es?.close();es=null;clearTimeout(retry);key=raw=ses=null;notes=[];label='';$('nQ').value='';$('nOut').textContent=$('nLab').textContent=$('eL').textContent=$('eU').textContent=$('eGs').textContent='';$('eT').value=$('eB').value=$('eG').value='';$('nMenu').hidden=true;$('nMenuB').setAttribute('aria-expanded',false);epoch++;face()};
 const weak=(a,b)=>a.length<8?'비밀번호는 8자 이상으로 정해 주세요':a!==b?'두 비밀번호가 서로 달라요':'';
 const why=e=>{const c=e&&e.code||'';return/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(c)?'비밀번호가 맞지 않아요':/TOO_MANY/.test(c)?'여러 번 틀려서 잠시 막혔어요. 몇 분 뒤에 다시 해 주세요':/EMAIL_EXISTS/.test(c)?'이미 정한 비밀번호가 있어요. 그 비밀번호를 넣어 주세요':!crypto.subtle?'이 브라우저에서는 기록을 열 수 없어요':e instanceof TypeError?'인터넷 연결을 확인해 주세요':'열지 못했어요. 잠시 뒤에 다시 해 주세요'};
 /* 처음: 계정과 메모 열쇠를 만든다. 도중에 끊겼으면 같은 비밀번호로 이어서 만든다 */
@@ -447,8 +449,13 @@ setInterval(()=>{if(key&&Date.now()-seen>6e5)lock()},5000);
 const kill=n=>{for(const k in n)if(k!=='id'&&k!=='up')delete n[k];n.del=1;touch(n)};
 const make=(o={})=>({id:crypto.randomUUID(),t:'',b:'',items:null,c:0,pin:false,arch:false,trash:0,tags:[],at:Date.now(),up:Date.now(),...o});
 const where=n=>n.trash?'trash':n.arch?'arch':'on';
+/* 글 속의 인터넷 주소를 누를 수 있는 링크로. http와 https만 링크가 된다 */
+const URLS=/(?:https?:\/\/|www\.)[\w\-.~:/?#[\]@!$&'()*+,;=%]+/gi,trim=u=>{u=u.replace(/[.,;:!?'\]]+$/,'');while(u.endsWith(')')&&u.split(')').length>u.split('(').length)u=u.slice(0,-1).replace(/[.,;:!?]+$/,'');return u},href=u=>/^http/i.test(u)?u:'https://'+u;
+const found=t=>[...String(t).matchAll(URLS)].map(m=>({at:m.index,u:trim(m[0])})).filter(x=>{try{return new URL(href(x.u)).hostname.includes('.')}catch(e){return false}});
+const aTag=(u,t)=>`<a href="${esc(href(u))}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+const rich=t=>{let o='',i=0;for(const{at,u}of found(t)){o+=esc(t.slice(i,at))+aTag(u,u);i=at+u.length}return o+esc(t.slice(i))};
 const card=n=>{const w=where(n),it=n.items||[],bt=(a,t)=>`<button type="button" data-a="${a}">${t}</button>`;
-  return`<article class="nt${n.pin&&w==='on'?' pin':''}" data-id="${esc(n.id)}" style="--c:${COLOR[n.c]||'#fff'}"><button type="button" class="open" data-a="open">${n.t?`<b>${esc(n.t)}</b>`:''}${n.items?it.slice(0,9).map(i=>`<span class="it${i.d?' x':''}">${esc(i.x)||' '}</span>`).join('')+(it.length>9?`<span class="tags">외 ${it.length-9}개</span>`:''):n.b?`<span class="txt">${esc(n.b)}</span>`:''}${n.tags.length?`<span class="tags">${n.tags.map(x=>'#'+esc(x)).join(' ')}</span>`:''}</button><div class="act">${w==='trash'?bt('back','되살리기')+bt('kill','완전히 삭제'):(w==='on'?bt('pin',n.pin?'고정 풀기':'고정'):'')+bt('arch',n.arch?'보관 풀기':'보관')+bt('copy','복사본')+bt('del','삭제')}</div></article>`};
+  return`<article class="nt${n.pin&&w==='on'?' pin':''}" data-id="${esc(n.id)}" style="--c:${COLOR[n.c]||'#fff'}"><div class="open" data-a="open" tabindex="0" role="group" aria-label="메모. 엔터를 누르면 고칠 수 있어요">${n.t?`<b>${rich(n.t)}</b>`:''}${n.items?it.slice(0,9).map(i=>`<span class="it${i.d?' x':''}">${rich(i.x)||' '}</span>`).join('')+(it.length>9?`<span class="tags">외 ${it.length-9}개</span>`:''):n.b?`<span class="txt">${rich(n.b)}</span>`:''}${n.tags.length?`<span class="tags">${n.tags.map(x=>'#'+esc(x)).join(' ')}</span>`:''}</div><div class="act">${w==='trash'?bt('back','되살리기')+bt('kill','완전히 삭제'):(w==='on'?bt('pin',n.pin?'고정 풀기':'고정'):'')+bt('arch',n.arch?'보관 풀기':'보관')+bt('copy','복사본')+bt('del','삭제')}</div></article>`};
 const wall=(l,el)=>{const c=Math.max(1,Math.min(4,Math.floor(((el.clientWidth||innerWidth-32)+16)/270))),d=document.createElement('div');d.className='cols';d.innerHTML='<div></div>'.repeat(c);el.append(d);const k=[...d.children],h=k.map(()=>0);for(const n of l){const i=h.indexOf(Math.min(...h));k[i].insertAdjacentHTML('beforeend',card(n));h[i]+=k[i].lastChild.offsetHeight+16}};
 const draw=()=>{if(!key)return;const live=notes.filter(n=>!n.del),mine=live.filter(n=>where(n)===tab),tags=[...new Set(live.filter(n=>!n.trash).flatMap(n=>n.tags))].sort((a,b)=>a.localeCompare(b,'ko'));if(label&&!tags.includes(label))label='';
   for(const b of $('nTab').children)b.setAttribute('aria-pressed',b.dataset.v===tab);
@@ -460,7 +467,8 @@ const draw=()=>{if(!key)return;const live=notes.filter(n=>!n.del),mine=live.filt
 $('nTab').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.v;draw()}};
 $('nLab').onclick=e=>{const b=e.target.closest('button');if(b){label=b.dataset.t;draw()}};
 $('nQ').oninput=draw;let wide=0;new ResizeObserver(()=>{const w=$('nOut').clientWidth;if(w&&w!==wide){wide=w;draw()}}).observe($('nOut'));
-$('nOut').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const n=notes.find(x=>x.id===b.closest('.nt').dataset.id),a=b.dataset.a;if(!n)return;
+$('nOut').onkeydown=e=>{if(e.key==='Enter'&&e.target.className==='open'){e.preventDefault();e.target.click()}};
+$('nOut').onclick=async e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-a]');if(!b)return;const n=notes.find(x=>x.id===b.closest('.nt').dataset.id),a=b.dataset.a;if(!n)return;
   if(a==='open'){if(n.trash)return;return open(n)}
   if(a==='pin')n.pin=!n.pin;if(a==='arch'){n.arch=!n.arch;n.pin=false}if(a==='del')n.trash=Date.now();if(a==='back')n.trash=0;
   if(a==='copy'){const c=make({t:n.t,b:n.b,items:n.items&&n.items.map(i=>({...i})),c:n.c,tags:[...n.tags]});notes.push(c)}
@@ -470,12 +478,14 @@ $('nOut').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;co
 const fit=()=>{const b=$('eB');b.style.height='auto';b.style.height=b.scrollHeight+4+'px'};
 const row=(i,k)=>`<div class="ei${i.d?' x':''}" data-k="${k}"><input type="checkbox" aria-label="끝냄"${i.d?' checked':''}><input type="text" aria-label="할 일" value="${esc(i.x)}"><button type="button" aria-label="이 줄 지우기">×</button></div>`;
 const list=f=>{$('eL').innerHTML=ed.items.map(row).join('')+'<button type="button" id="eAdd">+ 항목 추가</button>';if(f!=null)$('eL').querySelector(`[data-k="${f}"] input[type=text]`)?.focus()};
-const side=()=>{const l=!!ed.items;$('eB').hidden=l;$('eL').hidden=!l;$('ePin').textContent=ed.pin?'고정 풀기':'고정';$('eKind').textContent=l?'글로 바꾸기':'체크리스트로';$('eArch').textContent=ed.arch?'보관 풀기':'보관';$('nEd').style.background=COLOR[ed.c]||'#fff';for(const[i,b]of[...$('eC').children].entries())b.setAttribute('aria-pressed',i===ed.c)};
+/* 고치는 칸 안의 글은 누를 수 없으므로, 적힌 주소를 아래에 링크로 모아 보여 준다 */
+const urls=()=>{if(!ed)return;const l=[...new Set(found([ed.t,ed.b,...(ed.items||[]).map(i=>i.x)].join('\n')).map(x=>x.u))];$('eU').innerHTML=l.map(u=>aTag(u,u.replace(/^https?:\/\//i,''))).join('')};
+const side=()=>{urls();const l=!!ed.items;$('eB').hidden=l;$('eL').hidden=!l;$('ePin').textContent=ed.pin?'고정 풀기':'고정';$('eKind').textContent=l?'글로 바꾸기':'체크리스트로';$('eArch').textContent=ed.arch?'보관 풀기':'보관';$('nEd').style.background=COLOR[ed.c]||'#fff';for(const[i,b]of[...$('eC').children].entries())b.setAttribute('aria-pressed',i===ed.c)};
 $('eC').innerHTML=COLOR.map((c,i)=>`<button type="button" aria-label="${NAME[i]}" style="--c:${c||'#fff'}"></button>`).join('');
 const open=(n,neu)=>{ed=n;fresh=!!neu;$('eT').value=n.t;$('eB').value=n.b;$('eG').value=n.tags.join(', ');$('eGs').innerHTML=[...new Set(notes.filter(x=>!x.del).flatMap(x=>x.tags))].map(t=>`<option value="${esc(t)}">`).join('');if(n.items)list();side();$('nEd').showModal();fit();n.items?$('eL').querySelector('input[type=text]')?.focus():$('eB').focus()};
 const start=items=>open(make({items,tags:label?[label]:[]}),true);
 /* 새 메모는 무언가 적었을 때 비로소 목록에 들어간다 */
-const mark=()=>{if(!ed)return;if(fresh){notes.push(ed);fresh=false}touch(ed)};
+const mark=()=>{if(!ed)return;urls();if(fresh){notes.push(ed);fresh=false}touch(ed)};
 const close=()=>{const n=ed;if(!n)return;ed=null;if(n.items){const k=n.items.filter(i=>i.x.trim());if(k.length!==n.items.length)n.items=k}if(!fresh&&!n.del&&!n.t.trim()&&!n.b.trim()&&!(n.items&&n.items.length))kill(n);fresh=false;draw();if(late){late=false;pull()}};
 $('nNew').onclick=()=>start(null);$('nNewL').onclick=()=>start([{x:'',d:false}]);
 $('nEd').addEventListener('close',close);$('nEd').addEventListener('pointerdown',e=>{if(e.target!==$('nEd'))return;const r=$('nEd').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('nEd').close()});
