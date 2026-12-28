@@ -97,6 +97,7 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 .clock{min-height:min(640px,calc(100vh - 210px));padding:10px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,40px)}
 #tTime{font-size:clamp(104px,min(29vw,42vh),370px)}
 #wTime{font-size:clamp(76px,min(21vw,36vh),270px)}
+#tDay{font:400 clamp(21px,2.6vw,30px)/1.3 var(--serif);letter-spacing:-.04em}.now #tTime{font-size:clamp(60px,min(22vw,38vh),270px)}.now [data-d]{display:none}
 .rail{position:relative;width:100%;height:18px;margin-top:-10px}
 .rail::before,.rail i{content:"";position:absolute;left:0;top:8.5px;height:1px;width:100%;background:var(--line)}
 .rail i{top:8px;height:2px;width:calc(var(--p)*100%);background:var(--ink)}
@@ -267,11 +268,13 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <main id="timer" hidden>
 <div class="head"><h1>타이머·스톱워치</h1><div class="seg" data-k="tMode"><button type="button" data-v="timer">타이머</button><button type="button" data-v="watch">스톱워치</button></div></div>
 <div class="stage clock" id="tBox">
+<p id="tDay" hidden></p>
 <div id="tTime" class="num" role="timer">5:00</div>
 <div class="rail" aria-hidden="true" id="dial"><i></i><b></b></div>
 <p id="tMsg" role="status" hidden>시간이 다 됐어요</p>
 <div class="btns" id="tSet"></div>
-<div class="btns"><button type="button" class="go" id="tGo">시작</button><button type="button" class="sec" id="tReset">처음으로</button></div>
+<p class="note" id="tHint" hidden>시간을 고르면 바로 시작해요</p>
+<div class="btns" id="tCtl"><button type="button" class="go" id="tGo">시작</button><button type="button" class="sec" id="tReset">처음으로</button><button type="button" class="sec" id="tClk">현재 시각</button></div>
 </div>
 <div class="stage clock" id="wBox">
 <div id="wTime" class="num" role="timer">0:00.00</div>
@@ -602,23 +605,27 @@ for(const i of['from','to','ex','names']){$(i).value=S[i];$(i).addEventListener(
 on.ptype=()=>{S.drawn=[];save();showPeople();drawReset()};
 
 /* ---- 타이머 ---- */
-let tLeft=S.tTotal*1000,tEnd=0,tDone=false,wAcc=0,wFrom=0,laps=[];
+/* tClock: 시간을 고르기 전이라 현재 시각을 보여 주는 중 */
+let tClock=true,tLeft=S.tTotal*1000,tEnd=0,tDone=false,wAcc=0,wFrom=0,laps=[];
 $('tSet').innerHTML=[1,3,5,10,15].map(m=>`<button type="button" class="sec" data-s="${m*60}">${m}분</button>`).join('')+[['−1분',-60],['+1분',60],['+10초',10]].map(([t,d])=>`<button type="button" class="sec" data-d="${d}">${t}</button>`).join('');
 const tNow=()=>tEnd?Math.max(0,tEnd-Date.now()):tLeft;
 const tShow=()=>{
-  const ms=tNow(),s=Math.ceil(ms/1000),t=mmss(s);
+  const ms=tNow(),s=Math.ceil(ms/1000),d=new Date(),two=n=>String(n).padStart(2,'0'),t=tClock?`${d.getHours()%12||12}:${two(d.getMinutes())}:${two(d.getSeconds())}`:mmss(s);
   if($('tTime').textContent!==t)$('tTime').textContent=t;
-  $('dial').style.setProperty('--p',S.tTotal?Math.min(1,ms/1000/S.tTotal):0);
+  $('tBox').classList.toggle('now',tClock);$('tDay').hidden=$('tHint').hidden=!tClock;$('tCtl').hidden=tClock;
+  if(tClock){const a=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일 ${d.getHours()<12?'오전':'오후'}`;if($('tDay').textContent!==a)$('tDay').textContent=a}
+  $('dial').style.setProperty('--p',tClock?(d.getSeconds()+d.getMilliseconds()/1000)/60:S.tTotal?Math.min(1,ms/1000/S.tTotal):0);
   $('tGo').textContent=tEnd?'멈춤':tDone?'다시 시작':ms<S.tTotal*1000?'이어서':'시작';
   $('tBox').classList.toggle('done',tDone);$('tMsg').hidden=!tDone;
   const run=$('tRun');run.hidden=!tEnd||view==='timer';run.textContent='타이머 '+t;
 };
-const tSetTo=s=>{S.tTotal=Math.max(10,Math.min(5990,s));tLeft=S.tTotal*1000;tEnd=0;tDone=false;save();tShow()};
+const tSetTo=(s,go)=>{S.tTotal=Math.max(10,Math.min(5990,s));tLeft=S.tTotal*1000;tEnd=go?Date.now()+tLeft:0;tDone=tClock=false;save();tShow()};
+const tToClock=()=>{tClock=true;tEnd=0;tDone=false;tLeft=S.tTotal*1000;tShow()};$('tClk').onclick=tToClock;
 $('tSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.s)return tSetTo(+b.dataset.s);
+  if(b.dataset.s)return tSetTo(+b.dataset.s,true);
   const d=+b.dataset.d;
   if(tEnd){tEnd=Math.max(Date.now()+1000,Math.min(Date.now()+5990e3,tEnd+d*1000));S.tTotal=Math.max(S.tTotal,Math.ceil(tNow()/1000));tShow()}
-  else tSetTo((tDone?0:Math.ceil(tLeft/1000))+d)};
+  else tSetTo((tDone?0:Math.ceil(tLeft/1000))+d,tDone&&d>0)};
 $('tGo').onclick=()=>{if(tEnd){tLeft=tNow();tEnd=0}else{if(tDone||tLeft<=0)tLeft=S.tTotal*1000;tDone=false;tEnd=Date.now()+tLeft}tShow()};
 $('tReset').onclick=()=>tSetTo(S.tTotal);
 const wNow=()=>wAcc+(wFrom?performance.now()-wFrom:0);
@@ -630,6 +637,7 @@ $('wLap').onclick=()=>{laps.push(wNow());lapShow()};
 $('wReset').onclick=()=>{wAcc=0;wFrom=0;laps=[];lapShow();wShow()};
 on.tMode=()=>{$('tBox').hidden=S.tMode!=='timer';$('wBox').hidden=S.tMode==='timer'};
 setInterval(()=>{
+  if(tClock&&view==='timer')tShow();
   if(tEnd){if(tNow()<=0){tEnd=0;tLeft=0;tDone=true;for(let i=0;i<4;i++){beep(880,i*.5,.22,.3);beep(1175,i*.5+.18,.25,.3)}if(view!=='timer')toast('타이머 시간이 다 됐어요')}tShow()}
 },100);
 const wTick=()=>{if(wFrom&&view==='timer')wShow();requestAnimationFrame(wTick)};
@@ -1045,7 +1053,7 @@ const route=()=>{
   $('nav').innerHTML=!V[view]?'':LIST[kind].map(k=>`<a href="#${k}"${k===view?' aria-current="page"':''}>${V[k]}</a>`).join('');
   document.querySelector('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});
   document.querySelector(`#${view} .slot`)?.append($('people'));$('people').hidden=view!=='draw'&&view!=='groups';
-  if(view==='draw')drawReset();if(view==='groups'){pick=null;gShow()}if(view==='finger')fOpen();if(view==='score')sShow();if(view==='tenbox'&&!X.on)xReady();if(view==='chrono')cReset();tShow();scrollTo(0,0);lineOn(view==='home');if(view==='notes')notesView(true);
+  if(view==='draw')drawReset();if(view==='groups'){pick=null;gShow()}if(view==='timer'&&!tEnd&&(tDone||tLeft===S.tTotal*1000)){tClock=true;tDone=false;tLeft=S.tTotal*1000}if(view==='finger')fOpen();if(view==='score')sShow();if(view==='tenbox'&&!X.on)xReady();if(view==='chrono')cReset();tShow();scrollTo(0,0);lineOn(view==='home');if(view==='notes')notesView(true);
 };
 addEventListener('hashchange',route);
 sync();icon();showPeople();on.tMode();wShow();route();wTick();
