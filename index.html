@@ -153,6 +153,7 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 #zDeck{display:grid;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}#zDeck[hidden]{display:none}#zGoT{font-size:18px;overflow-wrap:anywhere}#zDots{display:flex;flex-wrap:wrap;gap:4px}#zDots button{min-width:44px;height:44px;border-radius:22px;font:400 19px var(--fig)}#zDots .old{color:#8a93a5}#zDots [aria-pressed=true]{background:var(--ink);color:#fff}
 #zQuick{display:grid;gap:12px}.zq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.zq button,.zn button,.zadd button{border:1px solid #aab1bf;border-radius:14px;background:#fff;transition:border-color .2s}.zq button:hover,.zn button:hover,.zadd button:hover{border-color:var(--ink)}.zq button{min-height:72px;padding:6px;font-size:19px;word-break:keep-all}.zq b{font-weight:500}
 .zn>span{font-size:15px;color:var(--sub)}.zn div{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:6px}.zn button{min-height:48px;padding:0;font:400 22px var(--fig)}
+#zPicB{min-height:84px;padding:10px;border:1.5px dashed var(--dot);border-radius:14px;background:#fff;transition:background .2s}#zPicB:hover{background:#fdf1ea}#zPicB b{display:block;font-weight:500;font-size:19px}#zPicB span{font-size:15px;color:var(--sub)}
 .zadd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zadd button{min-height:72px;padding:8px;border-style:dashed}.zadd b{display:block;font-weight:500;font-size:17px}.zadd span{font-size:14px;color:var(--sub)}
 .zmore{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zmore .sec{padding:0 6px}#zRes.im #zRows{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 #zShot{position:relative}#zShot[hidden]{display:none}#zShot img{display:block;width:100%;max-height:170px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff}#zShotX{position:absolute;top:6px;right:6px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px}
@@ -378,10 +379,11 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <div id="zLaunch" class="side">
 <div id="zDeck"><button type="button" class="go" id="zGo"></button><p id="zGoT"></p><div id="zDots" aria-label="준비한 문제 고르기"></div></div>
 <div id="zQuick"><h2 id="zQh"></h2><p class="note" id="zQn"></p>
+<button type="button" id="zPicB"><b>캡처한 그림 붙여넣기</b><span>캡처한 뒤 여기를 누르거나 Ctrl+V</span></button><p class="zerr" id="zErr5" role="alert"></p>
 <div id="zShot" hidden><img alt="붙여 넣은 그림"><button type="button" id="zShotX" aria-label="그림 빼기">×</button></div>
 <div class="zq"><button type="button" data-z="ox"><b>O / X</b></button><button type="button" data-z="yn"><b>찬성 / 반대</b></button><button type="button" data-z="text"><b>짧은 글</b></button></div>
 <div class="zn"><span>번호로 고르기</span><div><button type="button" data-z="2">2</button><button type="button" data-z="3">3</button><button type="button" data-z="4">4</button><button type="button" data-z="5">5</button><button type="button" data-z="6">6</button><button type="button" data-z="7">7</button><button type="button" data-z="8">8</button></div></div></div>
-<div class="zadd"><button type="button" id="zPicB"><b>그림 넣기</b><span>화면을 캡처해 Ctrl+V</span></button><button type="button" id="zPrepB"><b id="zPrepT"></b><span>한꺼번에 붙여 넣기</span></button><input type="file" id="zFile" accept="image/*" hidden></div>
+<div class="zadd"><button type="button" id="zFileB"><b>그림 파일</b><span>저장한 그림 고르기</span></button><button type="button" id="zPrepB"><b id="zPrepT"></b><span>한꺼번에 붙여 넣기</span></button><input type="file" id="zFile" accept="image/*" hidden></div>
 </div>
 <div class="zmore"><button type="button" class="sec" id="zWho"></button><button type="button" class="sec" id="zNext">QR코드 보기</button></div>
 <p class="note" id="zMini"></p>
@@ -855,14 +857,23 @@ $('zQuick').onclick=async e=>{const b=e.target.closest('[data-z]');if(!b)return;
 $('zShow').onclick=()=>{const k=Z.R.key;zPub({'pub/open':false,'pub/ans':k?.ans||null,'pub/show':k?.show||null},'quiz/'+Z.code)};
 $('zNext').onclick=()=>{Z.names=false;zPub({[Z.code+'/pub']:{at:Z.R.pub.at,c:Z.R.pub.c},[Z.code+'/a']:null,[Z.code+'/key']:null,[Z.code+'i']:null},'quiz')};
 /* 그림: 붙여 넣은 화면을 줄여서 보낸다. 학생 패드는 그림이 있는 질문일 때 한 번만 받아 온다 */
-const zShot=d=>{Z.shot=d;$('zShot').hidden=!d;if(d)$('zShot').firstElementChild.src=d;else $('zShot').firstElementChild.removeAttribute('src');if(Z.mode==='host')zHost()};
-const zLoad=async f=>{$('zSt').textContent='';if(Z.R.pub?.open)return $('zSt').textContent='답을 공개한 다음에 그림을 넣어 주세요';let u='';try{u=URL.createObjectURL(f);const im=new Image;im.src=u;await im.decode();let w=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),d='';
-    for(let k=0;k<6;k++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*w));c.height=Math.max(1,Math.round(im.naturalHeight*w));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.82);if(d.length<260000)break;w*=.8}zShot(d)}
-  catch(e){$('zSt').textContent='이 그림은 열 수 없어요. 화면을 캡처해 붙여 넣어 주세요'}finally{URL.revokeObjectURL(u)}};
+const zShot=d=>{Z.shot=d;$('zShot').hidden=!d;$('zPicB').hidden=!!d;$('zErr5').textContent='';if(d)$('zShot').firstElementChild.src=d;else $('zShot').firstElementChild.removeAttribute('src');if(Z.mode==='host')zHost()};
+const zLoad=async f=>{$('zSt').textContent=$('zErr5').textContent='';let u='';try{u=URL.createObjectURL(f);const im=new Image;im.src=u;await im.decode();let w=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),d='';
+    for(let k=0;k<6;k++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*w));c.height=Math.max(1,Math.round(im.naturalHeight*w));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.82);if(d.length<260000)break;w*=.8}if(Z.mode!=='host')return;zShot(d);if(Z.R.pub?.open)$('zSt').textContent='그림을 담아 두었어요. 답을 공개하면 낼 수 있어요'}
+  catch(e){$('zErr5').textContent='이 그림은 열 수 없어요. 화면을 캡처해 붙여 넣어 주세요'}finally{URL.revokeObjectURL(u)}};
 const zPic=async p=>{const id=p?.img?Z.code+p.at+p.img:'',put=()=>all('.zpic').forEach(m=>{const ok=!!id&&Z.pic.id===id&&!!Z.pic.d;m.hidden=!ok;if(ok&&m.getAttribute('src')!==Z.pic.d)m.src=Z.pic.d});if(!id||Z.pic.id===id)return put();
   Z.pic={id,d:''};put();const code=Z.code;for(let k=0;k<5&&Z.pic.id===id;k++){try{const r=await C.db(`quiz/${code}i/pub`);if(Z.pic.id!==id)return;if(r?.q===p.img&&/^data:image\/jpeg;base64,/.test(r.d)){Z.pic.d=r.d;return put()}}catch(e){}await new Promise(r=>setTimeout(r,1200*(k+1)))}if(Z.pic.id===id)Z.pic={}};
-$('zPicB').onclick=()=>$('zFile').click();$('zFile').onchange=e=>{const f=e.target.files[0];if(f)zLoad(f);e.target.value=''};$('zShotX').onclick=()=>zShot('');
-addEventListener('paste',e=>{if(view!=='quiz'||Z.mode!=='host'||Z.prep)return;const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/')),t=e.clipboardData.getData('text/plain').trim();if(f&&!t){e.preventDefault();zLoad(f)}else if(t){e.preventDefault();if(Z.R.pub?.open)return $('zSt').textContent='답을 공개한 다음에 문제를 붙여 넣어 주세요';zPrep(t)}});
+/* 누르면 클립보드의 캡처를 바로 넣는다. 휴대폰과 패드는 캡처가 사진으로 저장되므로 사진 고르기를 연다 */
+$('zFileB').onclick=()=>$('zFile').click();
+if(!matchMedia('(any-pointer:fine)').matches){$('zPicB').innerHTML='<b>그림 넣기</b><span>찍거나 캡처한 사진 고르기</span>';$('zFileB').hidden=true}
+$('zPicB').onclick=async()=>{const say=t=>$('zErr5').textContent=t;say('');if(!matchMedia('(any-pointer:fine)').matches)return $('zFile').click();
+  try{const l=await navigator.clipboard.read();for(const i of l){const t=i.types.find(t=>t.startsWith('image/'));if(t)return zLoad(await i.getType(t))}say('캡처한 그림이 아직 없어요. 윈도우 키 + Shift + S로 캡처한 뒤 다시 눌러 주세요')}
+  catch(e){say(e.name==='NotAllowedError'?'키보드에서 Ctrl+V를 눌러 주세요. 버튼으로 넣으려면 브라우저가 물을 때 클립보드를 허용해 주세요':'키보드에서 Ctrl+V를 눌러 주세요')}};
+$('zFile').onchange=e=>{const f=e.target.files[0];if(f)zLoad(f);e.target.value=''};$('zShotX').onclick=()=>zShot('');
+addEventListener('paste',e=>{if(view!=='quiz'||Z.mode!=='host')return;const d=e.clipboardData,f=[...d.files].find(f=>f.type.startsWith('image/'))||[...d.items].find(i=>i.type.startsWith('image/'))?.getAsFile(),t=d.getData('text/plain').trim();
+  if(Z.prep){if(f&&!t){e.preventDefault();if($('zSrc').value===(Z.N.src||'')){zBack();zLoad(f)}else $('zErr4').textContent="그림은 문제를 준비한 다음, 앞 화면에서 붙여 넣어 주세요"}return}
+  /* PPT에서 개체를 복사하면 글과 그림이 함께 온다. 보이는 그대로인 그림을 쓴다 */
+  if(f){e.preventDefault();zLoad(f)}else if(t){e.preventDefault();if(Z.R.pub?.open)return $('zSt').textContent='답을 공개한 다음에 문제를 붙여 넣어 주세요';zPrep(t)}});
 /* 문제 준비하기: 붙여 넣는 대로 나눠서 보여 준다. 방을 닫아도 남아 있어 전날 준비할 수 있다 */
 const zList=()=>{$('zFound').textContent=Z.draft.length?`${Z.draft.length}문제를 찾았어요`:'붙여 넣으면 여기에 나눠서 보여 줘요';$('zList').innerHTML=Z.draft.map((q,i)=>`<li><b><i>${i+1}</i>${esc(q.t)}</b><div>${q.k==='pick'?q.o.map((o,k)=>`<button type="button" data-q="${i}" data-o="${k+1}" aria-pressed="${q.a.includes(String(k+1))}">${q.big?'':k+1+'. '}${esc(o)}</button>`).join(''):`<span class="note">짧은 글${q.a.length?' · 정답: '+esc(q.a.join(', ')):''}</span>`}</div></li>`).join('');$('zSave').textContent=Z.draft.length?'이대로 준비하기':'준비한 문제 비우기';$('zSave').disabled=!Z.draft.length&&!Z.N.list?.length};
 /* 글을 더 고쳐도 눌러서 정해 둔 정답은 이어 간다 */
