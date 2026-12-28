@@ -156,7 +156,7 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 #zPicB{min-height:84px;padding:10px;border:1.5px dashed var(--dot);border-radius:14px;background:#fff;transition:background .2s}#zPicB:hover{background:#fdf1ea}#zPicB b{display:block;font-weight:500;font-size:19px}#zPicB span{font-size:15px;color:var(--sub)}
 .zadd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zadd button{min-height:72px;padding:8px;border-style:dashed}.zadd b{display:block;font-weight:500;font-size:17px}.zadd span{font-size:14px;color:var(--sub)}
 .zmore{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zmore .sec{padding:0 6px}#zRes.im #zRows{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-#zShot{position:relative}#zShot[hidden]{display:none}#zShot img{display:block;width:100%;max-height:170px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff}#zShotX{position:absolute;top:6px;right:6px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px}
+#zShot{position:relative}#zShot[hidden]{display:none}#zShot{width:max-content;max-width:100%;margin:0 auto}#zShot img{display:block;max-width:100%;max-height:min(70vh,760px);border:1px solid var(--line);border-radius:12px;background:#fff}#zShotX{position:absolute;top:6px;right:6px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px}
 #zPrep>.side{flex:1 1 380px}#zPrep>.stage{flex:1 1 420px}#zPrep textarea{width:100%;min-height:min(420px,50vh);padding:16px 18px;border:1px solid #aab1bf;border-radius:14px;resize:vertical;font-size:18px;line-height:1.6;background:#fff;color:var(--ink)}#zPrep textarea:focus{outline:0;border-color:var(--ink)}
 #zList{display:grid;gap:14px;max-height:min(460px,56vh);margin:16px 0;padding:0;overflow:auto;list-style:none}#zList li{padding:0 4px 14px;border-bottom:1px solid var(--line)}#zList li>b{display:block;margin-bottom:8px;font-weight:500;font-size:18px;overflow-wrap:anywhere}#zList li>b i{margin-right:10px;font:400 22px var(--fig)}#zList div{display:flex;flex-wrap:wrap;gap:6px}#zList button{min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;text-align:left;overflow-wrap:anywhere}#zList button[aria-pressed=true]{border-color:var(--dot);background:#fbdcc9}
 #zTip{margin-top:14px;text-align:center}#zMini b{font:500 24px var(--fig);color:var(--ink);letter-spacing:.04em}
@@ -370,6 +370,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 </div>
 <div id="zHost" class="two" hidden>
 <div class="stage" id="zStage">
+<div id="zShot" hidden><img alt="붙여 넣은 그림"><button type="button" id="zShotX" aria-label="그림 빼기">×</button></div>
 <div id="zLobby"><div id="zQr"></div><div><p class="note">패드로 찍거나, Oh Studio의 퀴즈에서 번호를 넣어요</p><b class="zcode" id="zBig"></b><p id="zJoined"></p></div></div>
 <div id="zWait" hidden><h2 class="zask" id="zAsk1"></h2><img class="zpic" alt="질문 그림" hidden><div id="zOpts" hidden></div><div class="num" id="zCnt" role="status"></div><p id="zCntL"></p><div class="rail" id="zRail" aria-hidden="true"><i></i><b></b></div></div>
 <div id="zRes" hidden><h2 class="zask" id="zAsk2"></h2><img class="zpic" alt="질문 그림" hidden><div id="zRows"></div><p class="note" id="zTip"></p></div>
@@ -379,8 +380,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <div id="zLaunch" class="side">
 <div id="zDeck"><button type="button" class="go" id="zGo"></button><p id="zGoT"></p><div id="zDots" aria-label="준비한 문제 고르기"></div></div>
 <div id="zQuick"><h2 id="zQh"></h2><p class="note" id="zQn"></p>
-<button type="button" id="zPicB"><b>캡처한 그림 붙여넣기</b><span>캡처한 뒤 여기를 누르거나 Ctrl+V</span></button><p class="zerr" id="zErr5" role="alert"></p>
-<div id="zShot" hidden><img alt="붙여 넣은 그림"><button type="button" id="zShotX" aria-label="그림 빼기">×</button></div>
+<button type="button" id="zPicB"><b>그림 넣기</b><span>캡처한 뒤 누르면 바로 나와요 (Ctrl+V도 돼요)</span></button><p class="zerr" id="zErr5" role="alert"></p>
 <div class="zq"><button type="button" data-z="ox"><b>O / X</b></button><button type="button" data-z="yn"><b>찬성 / 반대</b></button><button type="button" data-z="text"><b>짧은 글</b></button></div>
 <div class="zn"><span>번호로 고르기</span><div><button type="button" data-z="2">2</button><button type="button" data-z="3">3</button><button type="button" data-z="4">4</button><button type="button" data-z="5">5</button><button type="button" data-z="6">6</button><button type="button" data-z="7">7</button><button type="button" data-z="8">8</button></div></div></div>
 <div class="zadd"><button type="button" id="zFileB"><b>그림 파일</b><span>저장한 그림 고르기</span></button><button type="button" id="zPrepB"><b id="zPrepT"></b><span>한꺼번에 붙여 넣기</span></button><input type="file" id="zFile" accept="image/*" hidden></div>
@@ -836,7 +836,7 @@ const zGroups=()=>{const{pub}=Z.R,l=Object.values(Z.R.a?.[pub.q]||{}),g=new Map;
   for(const{n,v}of l){const k=zNorm(v);if(!g.has(k)){if(pub.kind==='pick')continue;g.set(k,{k,by:[],raw:{}})}const o=g.get(k);o.by.push(n);o.raw[v]=(o.raw[v]||0)+1}
   const o=[...g.values()];if(pub.kind==='text'){o.forEach(x=>x.t=Object.entries(x.raw).sort((a,b)=>b[1]-a[1])[0][0]);o.sort((a,b)=>b.by.length-a.by.length||a.k.localeCompare(b.k,'ko'))}return o};
 const zHost=()=>{if(Z.mode!=='host')return;const{pub,who,a}=Z.R,st=!pub.q?'set':pub.open?'get':'res',in_=zLen(who),n=zLen(a?.[pub.q]);
-  $('zLobby').hidden=st!=='set';$('zWait').hidden=st!=='get';$('zRes').hidden=st!=='res';$('zLaunch').hidden=st==='get';$('zShow').hidden=st!=='get';$('zNext').hidden=$('zWho').hidden=st!=='res';$('zMini').hidden=st==='set';
+  const shot=!!Z.shot&&st!=='get';$('zShot').hidden=!shot;$('zLobby').hidden=st!=='set'||shot;$('zWait').hidden=st!=='get';$('zRes').hidden=st!=='res'||shot;$('zLaunch').hidden=st==='get';$('zShow').hidden=st!=='get';$('zNext').hidden=$('zWho').hidden=st!=='res';$('zMini').hidden=st==='set';
   $('zBig').textContent=Z.code;$('zJoined').innerHTML=`들어온 학생 <b>${in_}</b>명`;$('zMini').innerHTML=`방 번호 <b>${Z.code}</b> · 들어온 학생 ${in_}명`;zPic(pub);zDeck();
   $('zAsk1').textContent=$('zAsk2').textContent=pub.text||'';
   if(st==='get'){const o=pub.opt&&!pub.big&&!pub.img?pub.opt:[],h=o.map((t,i)=>`<p><i>${i+1}</i>${esc(t)}</p>`).join('');$('zOpts').hidden=!h;if($('zOpts').innerHTML!==h)$('zOpts').innerHTML=h;$('zWait').classList.toggle('has',!!(h||pub.img));$('zCnt').textContent=n;$('zCntL').textContent=`${Math.max(in_,n)}명 가운데 ${n}명이 냈어요`;$('zRail').style.setProperty('--p',n/Math.max(1,in_,n))}
@@ -857,7 +857,7 @@ $('zQuick').onclick=async e=>{const b=e.target.closest('[data-z]');if(!b)return;
 $('zShow').onclick=()=>{const k=Z.R.key;zPub({'pub/open':false,'pub/ans':k?.ans||null,'pub/show':k?.show||null},'quiz/'+Z.code)};
 $('zNext').onclick=()=>{Z.names=false;zPub({[Z.code+'/pub']:{at:Z.R.pub.at,c:Z.R.pub.c},[Z.code+'/a']:null,[Z.code+'/key']:null,[Z.code+'i']:null},'quiz')};
 /* 그림: 붙여 넣은 화면을 줄여서 보낸다. 학생 패드는 그림이 있는 질문일 때 한 번만 받아 온다 */
-const zShot=d=>{Z.shot=d;$('zShot').hidden=!d;$('zPicB').hidden=!!d;$('zErr5').textContent='';if(d)$('zShot').firstElementChild.src=d;else $('zShot').firstElementChild.removeAttribute('src');if(Z.mode==='host')zHost()};
+const zShot=d=>{Z.shot=d;$('zPicB').hidden=!!d;$('zErr5').textContent='';if(d)$('zShot').firstElementChild.src=d;else $('zShot').firstElementChild.removeAttribute('src');if(Z.mode==='host')zHost()};
 const zLoad=async f=>{$('zSt').textContent=$('zErr5').textContent='';let u='';try{u=URL.createObjectURL(f);const im=new Image;im.src=u;await im.decode();let w=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),d='';
     for(let k=0;k<6;k++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*w));c.height=Math.max(1,Math.round(im.naturalHeight*w));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.82);if(d.length<260000)break;w*=.8}if(Z.mode!=='host')return;zShot(d);if(Z.R.pub?.open)$('zSt').textContent='그림을 담아 두었어요. 답을 공개하면 낼 수 있어요'}
   catch(e){$('zErr5').textContent='이 그림은 열 수 없어요. 화면을 캡처해 붙여 넣어 주세요'}finally{URL.revokeObjectURL(u)}};
