@@ -917,15 +917,17 @@ $('zBody').onsubmit=e=>{e.preventDefault();zSend($('zAns').value.trim())};
 const zShowUp=()=>{const c=location.hash.split('/')[1]||'';if(Z.s){zFace('host');zHost();if(!Z.stop)zWatch();return}zFace('gate');if(/^\d{4}$/.test(c))$('zCode').value=c;const m=zKeep('oh-quiz');$('zLogin').hidden=!!c;
   if(m?.code&&(!c||c===m.code)){Z.me=m;zEnter(m.code,m.name).catch(()=>{})}else if(c)$('zName').focus()};
 /* ---- Finger: 올려 둔 손가락 가운데 한 명을 뽑는다. 손가락이 늘거나 줄면 5초를 다시 센다 ---- */
-const fx=$('fCv').getContext('2d'),F={on:new Map(),t0:0,win:null,at:0,said:0,raf:0,ready:true},F_SEC=5;
-const fSay=()=>{const n=F.on.size;$('fMsg').textContent=F.win?F.win.w.no+'번이 뽑혔어요!\n손을 모두 떼고 다시 올려 보세요':n>1?'손가락을 떼지 말고 기다려요':n?'한 명 더 올려 주세요':'모두 손가락을 하나씩 올려 주세요'+(navigator.maxTouchPoints?'':'\n휴대폰이나 패드에서 열어 주세요. 컴퓨터에서는 마우스로 눌러 볼 수 있어요')};
+const fx=$('fCv').getContext('2d'),F={on:new Map(),t0:0,win:null,at:0,said:0,raf:0,ready:true,down:new Set(),held:new Set()},F_SEC=5,F_SHOW=3;
+const fSay=()=>{const n=F.on.size;$('fMsg').textContent=F.win?F.win.w.no+'번이 뽑혔어요!\n손을 모두 떼어 주세요':n>1?'손가락을 떼지 말고 기다려요':n?'한 명 더 올려 주세요':'모두 손가락을 하나씩 올려 주세요'+(navigator.maxTouchPoints?'':'\n휴대폰이나 패드에서 열어 주세요. 컴퓨터에서는 마우스로 눌러 볼 수 있어요')};
 const fCount=()=>{F.t0=F.on.size>1?performance.now():0;F.said=0;fSay()};
 const fAgain=()=>{F.win=null;F.on.clear();fCount()};
 const fPut=(id,x,y)=>{const f=F.on.get(id);if(f){f.x=x;f.y=y}else F.on.set(id,{x,y,at:performance.now()})};
 const fPick=()=>{const l=[...F.on.values()],w=(l.forEach((f,i)=>f.no=i+1),l[rnd(l.length)]);F.win={w,l:l.map(f=>({...f,won:f===w}))};F.at=performance.now();F.ready=false;fSay();tada();try{navigator.vibrate?.(250)}catch(e){}};
 const fSpot=e=>{const r=$('fCv').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-const fTouch=e=>{e.preventDefault();const l=[...e.touches].filter(t=>t.target===$('fCv'));
-  /* 결과는 모두 손을 뗀 뒤 새로 올릴 때까지 그대로 둔다 */
+const fTouch=e=>{e.preventDefault();let l=[...e.touches].filter(t=>t.target===$('fCv'));F.down=new Set(l.map(t=>t.identifier));
+  /* 첫 화면으로 돌아온 뒤에도 떼지 않은 손가락은 뗄 때까지 세지 않는다 */
+  for(const k of F.held)if(!F.down.has(k))F.held.delete(k);l=l.filter(t=>!F.held.has(t.identifier));
+  /* 결과는 3초 동안 보여 준다. 모두 손을 떼고 새로 올리면 더 일찍 시작한다 */
   if(F.win){if(!l.length)F.ready=true;if(e.type!=='touchstart'||!F.ready||performance.now()-F.at<1200)return;fAgain()}
   const had=[...F.on.keys()].join();for(const k of F.on.keys())if(!l.some(t=>t.identifier===k))F.on.delete(k);for(const t of l)fPut(t.identifier,...fSpot(t));if([...F.on.keys()].join()!==had)fCount()};
 for(const k of['touchstart','touchmove','touchend','touchcancel'])$('fCv').addEventListener(k,fTouch,{passive:false});
@@ -934,6 +936,7 @@ let fMouse=0;$('fCv').addEventListener('pointerdown',e=>{if(e.pointerType!=='mou
 $('fCv').addEventListener('contextmenu',e=>e.preventDefault());
 const fR=()=>Math.max(44,Math.min(78,Math.min($('fCv').clientWidth,$('fCv').clientHeight)*.16))*(F.on.size>7?.82:1);
 const fDraw=now=>{
+  if(F.win&&now-F.at>F_SHOW*1000){F.held=new Set(F.down);fAgain()}
   const c=$('fCv'),d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
   fx.setTransform(d,0,0,d,0,0);fx.clearRect(0,0,w,h);const R=fR(),disc=(x,y,r,f,a=1)=>{fx.globalAlpha=a;fx.fillStyle=f;fx.beginPath();fx.arc(x,y,Math.max(0,r),0,7);fx.fill();fx.globalAlpha=1},ring=(x,y,r,s,lw,a=1,from=0,to=7)=>{fx.globalAlpha=a;fx.strokeStyle=s;fx.lineWidth=lw;fx.beginPath();fx.arc(x,y,Math.max(0,r),from,to);fx.stroke();fx.globalAlpha=1};
   const RED='#e8274b',WIN='#2458c5',still=calm();
