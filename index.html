@@ -168,11 +168,12 @@ main{scroll-margin-top:240px}
 .zbig{padding:6vh 0 2vh;font:400 clamp(28px,7vw,42px)/1.4 var(--serif);letter-spacing:-.04em}.zbig::before{content:"";display:block;width:14px;height:14px;margin:0 auto 18px;border-radius:50%;background:var(--dot)}.zbig.wait::before{animation:zb 1.1s ease-in-out infinite alternate}@keyframes zb{to{transform:translateY(-12px)}}
 /* 소음측정기 */
 #nsBox{position:relative;height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:420px;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .3s}#nsBox #line{inset:0;height:100%;transition:opacity .4s}
-#nsBox.loud{border-color:var(--dot);box-shadow:inset 0 0 0 3px var(--dot)}#nsBox.loud #line{opacity:.45}#nsSay{position:absolute;inset:auto 0 26px;padding:0 16px;text-align:center;font:400 clamp(24px,3vw,38px)/1.4 var(--serif);letter-spacing:-.04em;pointer-events:none;word-break:keep-all}
-#nsNow{display:flex;align-items:baseline;gap:8px}#nsDb{font:400 104px/1 var(--fig);font-variant-numeric:tabular-nums}#nsNow span{font-size:22px;color:var(--sub)}.nsLoud #nsDb{color:#c4490f}
-#nsBar{position:relative;height:14px;border-radius:7px;background:#e9ecf2}#nsBar i{position:absolute;inset:0 auto 0 0;width:calc(var(--p)*100%);border-radius:7px;background:var(--ink)}.nsLoud #nsBar i{background:var(--dot)}#nsBar b{position:absolute;top:-6px;bottom:-6px;left:calc(var(--m)*100% - 1.5px);width:3px;border-radius:2px;background:var(--dot)}
+#nsBox.loud{border-color:var(--dot);box-shadow:inset 0 0 0 5px var(--dot)}#nsBox.loud #line{opacity:.45}#nsDial{position:absolute;left:50%;top:45%;height:80%;max-width:94%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}#nsDial path{fill:none;stroke-width:9;stroke-linecap:round}#nsDial .t{stroke:#e4e8ef}#nsDial .z{stroke:#f8d3bd}#nsDial .v{stroke:var(--ink)}#nsLim path{stroke:var(--dot);stroke-width:4}#nsNum text{fill:var(--sub);font:400 11px var(--fig);text-anchor:middle;dominant-baseline:central}#nsNum .m{fill:#c4490f;font-size:17px;font-weight:500}#nsDot circle{fill:#1d243322}#nsDot circle+circle{fill:var(--ink)}
+.loud #nsDial .v{stroke:var(--dot)}.loud #nsDot circle{fill:#e0621b33}.loud #nsDot circle+circle{fill:var(--dot)}
+#nsRead{position:absolute;inset:auto 0 2.5%;text-align:center;pointer-events:none}#nsNow b{font:400 min(17vh,120px)/.95 var(--fig);font-variant-numeric:tabular-nums}#nsNow span{margin-left:8px;font-size:24px;color:var(--sub)}.loud #nsNow b{color:#c4490f}#nsSay{min-height:1.4em;font:400 clamp(20px,2.4vw,32px)/1.4 var(--serif);letter-spacing:-.04em;word-break:keep-all}
+#nsBig{position:absolute;top:12px;right:12px}#nsBox.big{position:fixed;inset:0;z-index:30;height:auto;border-radius:0;background:#fff}.big #nsNow b{font-size:min(20vh,190px)}.big #nsSay{font-size:clamp(24px,3.6vw,52px)}
 #nsSet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#nsSet button{min-height:70px;padding:6px;border:1px solid #aab1bf;border-radius:14px;background:#fff;font-size:17px;word-break:keep-all;transition:border-color .2s}#nsSet button:hover{border-color:var(--ink)}#nsSet b{display:block;font:400 25px/1.2 var(--fig)}#nsSet button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-@media(max-width:700px){#nsBox{height:52vh;min-height:320px}}
+@media(max-width:700px){#nsBox{height:52vh;min-height:320px}#nsBox:not(.big) #nsBig{display:none}}
 /* QR */
 #qr h2{font:400 22px/1.35 var(--serif);letter-spacing:-.04em}#uOut{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 60px;min-height:min(520px,calc(100vh - 240px));text-align:center}
 #uQr{padding:0;border-radius:8px}#uQr:hover{outline:2px solid var(--line)}#uQr svg{display:block;width:min(80vw,56vh,460px);height:auto}#uCntL{font-size:21px}#uUrl{flex:1 0 100%;font-size:16px;color:var(--sub);overflow-wrap:anywhere}
@@ -419,13 +420,13 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 
 <main id="noise" hidden>
 <div class="head"><h1>소음측정기</h1></div>
-<div class="two"><div class="stage"><div id="nsBox"><p id="nsSay" role="status"></p></div></div>
-<div class="side" id="nsSide"><div id="nsNow"><b id="nsDb">–</b><span>dB (어림값)</span></div><div id="nsBar" aria-hidden="true"><i></i><b></b></div>
-<button type="button" class="go" id="nsGo">측정 시작</button><p class="zerr" id="nsErr" role="alert"></p>
+<div class="two"><div class="stage"><div id="nsBox"><svg id="nsDial" viewBox="-115 -115 230 230" aria-hidden="true"><path class="t"/><path class="z"/><path class="v"/><g id="nsNum"></g><g id="nsLim"><path d="M93 0H114"/></g><g id="nsDot"><circle cx="100" r="13"/><circle cx="100" r="7.5"/></g></svg>
+<div id="nsRead"><p id="nsNow"><b id="nsDb">–</b><span>dB</span></p><p id="nsSay" role="status"></p></div><button type="button" class="sec" id="nsBig">크게 보기</button></div></div>
+<div class="side" id="nsSide"><button type="button" class="go" id="nsGo">측정 시작</button><p class="zerr" id="nsErr" role="alert"></p>
 <div id="nsSet" role="group" aria-label="활동에 맞는 기준"><button type="button" data-n="60"><b>60</b>조용한 활동</button><button type="button" data-n="70"><b>70</b>발표, 짝 활동</button><button type="button" data-n="75"><b>75</b>모둠 활동</button></div>
 <div class="row"><span class="lab" style="flex:none">기준</span><div class="step" data-k="nsMax" data-min="30" data-max="100" data-u="dB"></div></div>
 <div class="row"><span class="lab" style="flex:none">마이크 보정</span><div class="step" data-k="nsFix" data-min="-40" data-max="40" data-u="dB"></div></div>
-<p class="note">컴퓨터마다 마이크가 달라 숫자가 다를 수 있어요. 소음계나 휴대폰 앱과 비교해 보정으로 맞춰요. 소리는 녹음하거나 보내지 않아요.</p></div></div>
+<p class="note">숫자는 어림값이라 컴퓨터마다 다를 수 있어요. 소음계나 휴대폰 앱과 비교해 보정으로 맞춰요. 소리는 녹음하거나 보내지 않아요.</p></div></div>
 </main>
 
 <main id="qr" hidden>
@@ -962,15 +963,21 @@ const zShowUp=()=>{const c=location.hash.split('/')[1]||'';if(Z.s){zFace('host')
 /* ---- 소음측정기: 기준을 넘으면 첫 화면의 점, 선 그림이 멈추고, 조용해지면 이어서 움직인다 ----
    브라우저는 마이크의 실제 음압을 알 수 없어 디지털 크기에 100을 더한 어림값을 쓴다. 소리는 크기만 재고 저장하거나 보내지 않는다 */
 const NS={on:null,raf:0,e:0,was:0,side:0,loud:false,shown:0};
-const nsShow=()=>{all('#nsSet button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.nsMax));$('nsBar').style.setProperty('--m',lim((S.nsMax-20)/90,0,1));$('nsGo').textContent=NS.on?'측정 멈추기':'측정 시작';$('nsBox').classList.toggle('loud',NS.loud);$('nsSide').classList.toggle('nsLoud',NS.loud);L.stop=NS.loud;
-  $('nsSay').textContent=!NS.on?'측정 시작을 눌러 주세요':NS.loud?'쉿! 조용해지면 다시 움직여요':'';if(!NS.on){$('nsDb').textContent='–';$('nsBar').style.setProperty('--p',0)}};
-const nsOff=()=>{cancelAnimationFrame(NS.raf);NS.on?.src.disconnect();NS.on?.st.getTracks().forEach(t=>t.stop());NS.on=null;NS.loud=false;NS.ask=0};
+/* 30에서 100까지를 그림 둘레의 호로 보인다. 기준을 넘는 쪽은 옅은 주황 */
+const nsAng=v=>135+270*lim((v-30)/70,0,1),nsXY=(a,q)=>[Math.cos(a*Math.PI/180)*q,Math.sin(a*Math.PI/180)*q],nsArc=(a,b)=>{const[x,y]=nsXY(a,100),[u,v]=nsXY(b,100);return`M${x} ${y}A100 100 0 ${b-a>180?1:0} 1 ${u} ${v}`};
+const nsDial=db=>{const a=nsAng(db),d=$('nsDial');d.querySelector('.v').setAttribute('d',nsArc(135,Math.max(135.1,a)));$('nsDot').setAttribute('transform',`rotate(${a})`)};
+const nsBig=v=>{$('nsBox').classList.toggle('big',v);$('nsBig').textContent=v?'작게 보기':'크게 보기'};
+$('nsBig').onclick=()=>nsBig(!$('nsBox').classList.contains('big'));addEventListener('keydown',e=>{if(e.key==='Escape')nsBig(false)});
+const nsShow=()=>{const m=nsAng(S.nsMax),d=$('nsDial'),num=(v,c)=>{const[x,y]=nsXY(nsAng(v),c?75:84);return`<text x="${x}" y="${y}"${c?' class="m"':''}>${v}</text>`};d.querySelector('.t').setAttribute('d',nsArc(135,405));d.querySelector('.z').setAttribute('d',nsArc(Math.min(m,404.9),405));$('nsLim').setAttribute('transform',`rotate(${m})`);
+  $('nsNum').innerHTML=[30,40,50,60,70,80,90,100].filter(v=>Math.abs(v-S.nsMax)>5).map(v=>num(v)).join('')+num(S.nsMax,1);all('#nsSet button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.nsMax));$('nsGo').textContent=NS.on?'측정 멈추기':'측정 시작';$('nsBox').classList.toggle('loud',NS.loud);L.stop=NS.loud;
+  $('nsSay').textContent=!NS.on?'측정 시작을 눌러 주세요':NS.loud?'쉿! 조용해지면 다시 움직여요':'';if(!NS.on){$('nsDb').textContent='–';nsDial(30)}};
+const nsOff=()=>{cancelAnimationFrame(NS.raf);NS.on?.src.disconnect();NS.on?.st.getTracks().forEach(t=>t.stop());NS.on=null;NS.loud=false;NS.ask=0;nsBig(false)};
 const nsTick=now=>{if(!NS.on)return;NS.raf=requestAnimationFrame(nsTick);const{an,buf}=NS.on,h=Math.min(.25,(now-NS.was)/1000);NS.was=now;an.getFloatTimeDomainData(buf);let q=0;for(const v of buf)q+=v*v;q/=buf.length;
   /* 데시벨로 바꾼 뒤 고르게 한다. 세기로 평균하면 쿵 소리 한 번이 오래 남는다 */
   const at=10*Math.log10(q+1e-10)+100;NS.e+=(at-NS.e)*(1-Math.exp(-h/.4));const db=lim(NS.e+S.nsFix,0,130);
   /* 기침 한 번에 멈추거나 깜빡이지 않도록 0.6초 이어질 때만 바꾼다 */
   const over=db>S.nsMax;NS.side=over===NS.loud?0:NS.side+h;if(NS.side>.6){NS.side=0;NS.loud=over;nsShow()}
-  $('nsBar').style.setProperty('--p',lim((db-20)/90,0,1));if(now-NS.shown>250){NS.shown=now;$('nsDb').textContent=Math.round(db)}};
+  nsDial(db);if(now-NS.shown>250){NS.shown=now;$('nsDb').textContent=Math.round(db)}};
 $('nsGo').onclick=async()=>{$('nsErr').textContent='';if(NS.on){nsOff();return nsShow()}const id=NS.ask=Date.now();wake();
   try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(NS.ask!==id||view!=='noise')return st.getTracks().forEach(t=>t.stop());
     await ac.resume();const src=ac.createMediaStreamSource(st),hp=ac.createBiquadFilter(),an=ac.createAnalyser();hp.type='highpass';hp.frequency.value=150;an.fftSize=4096;src.connect(hp).connect(an);NS.on={st,src,an,buf:new Float32Array(an.fftSize)};NS.e=0;NS.side=0;NS.was=performance.now();
@@ -1387,7 +1394,7 @@ const next=()=>{L.from=SHAPE[L.s];L.s=(L.s+1)%5;L.k=0;L.wait=0;stepShow()};
 const prev=()=>{L.s=(L.s+4)%5;L.from=SHAPE[(L.s+4)%5];L.k=1;L.wait=0;stepShow()};
 const lineSize=()=>{const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!b.width)return;lw=b.width;lh=b.height;cv.width=Math.round(lw*d);cv.height=Math.round(lh*d);g.setTransform(d,0,0,d,0,0)};
 const lineDraw=()=>{
-  const to=SHAPE[L.s],R=Math.min(lh*.3,lw*.29),cxx=lw/2,cy=lh*.45,still=calm();
+  const to=SHAPE[L.s],R=Math.min(lh*.3,lw*.29)*(view==='noise'?.6:1),cxx=lw/2,cy=lh*.45,still=calm();
   const yaw=L.base[0]+L.yaw+(still?0:Math.sin(L.t*.32)*.42+(ptr.sx/lw-.5)*.5*ptr.on),pit=L.base[1]+L.pit+(still?0:(ptr.sy/lh-.5)*.35*ptr.on);
   const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pit),sb=Math.sin(pit),near=130,push=30*ptr.on;
   const wave=L.s===1?L.k:L.s===2?1-L.k:0;
