@@ -166,6 +166,13 @@ main{scroll-margin-top:240px}
 #zBody{display:grid;gap:14px}.zpick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.zpick button{min-height:92px;padding:10px;border:1px solid #aab1bf;border-radius:16px;background:#fff;font-size:21px;overflow-wrap:anywhere}.zpick b{display:block;font:400 38px/1.15 var(--fig)}.zpick.bare{grid-template-columns:repeat(4,1fr)}.zpick.bare button{min-height:76px;padding:4px}.zpick.big{grid-template-columns:1fr 1fr}.zpick.big button{min-height:min(30vh,200px);font-size:clamp(34px,9vw,64px)}.zpick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 #zBody form{display:grid;gap:16px}#zBody input{width:100%;min-height:64px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;text-align:center;font-size:28px}#zBody input:focus{outline:0;border-bottom-width:2px}
 .zbig{padding:6vh 0 2vh;font:400 clamp(28px,7vw,42px)/1.4 var(--serif);letter-spacing:-.04em}.zbig::before{content:"";display:block;width:14px;height:14px;margin:0 auto 18px;border-radius:50%;background:var(--dot)}.zbig.wait::before{animation:zb 1.1s ease-in-out infinite alternate}@keyframes zb{to{transform:translateY(-12px)}}
+/* 소음측정기 */
+#nsBox{position:relative;height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:420px;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .3s}#nsBox #line{inset:0;height:100%;transition:opacity .4s}
+#nsBox.loud{border-color:var(--dot);box-shadow:inset 0 0 0 3px var(--dot)}#nsBox.loud #line{opacity:.45}#nsSay{position:absolute;inset:auto 0 26px;padding:0 16px;text-align:center;font:400 clamp(24px,3vw,38px)/1.4 var(--serif);letter-spacing:-.04em;pointer-events:none;word-break:keep-all}
+#nsNow{display:flex;align-items:baseline;gap:8px}#nsDb{font:400 104px/1 var(--fig);font-variant-numeric:tabular-nums}#nsNow span{font-size:22px;color:var(--sub)}.nsLoud #nsDb{color:#c4490f}
+#nsBar{position:relative;height:14px;border-radius:7px;background:#e9ecf2}#nsBar i{position:absolute;inset:0 auto 0 0;width:calc(var(--p)*100%);border-radius:7px;background:var(--ink)}.nsLoud #nsBar i{background:var(--dot)}#nsBar b{position:absolute;top:-6px;bottom:-6px;left:calc(var(--m)*100% - 1.5px);width:3px;border-radius:2px;background:var(--dot)}
+#nsSet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#nsSet button{min-height:70px;padding:6px;border:1px solid #aab1bf;border-radius:14px;background:#fff;font-size:17px;word-break:keep-all;transition:border-color .2s}#nsSet button:hover{border-color:var(--ink)}#nsSet b{display:block;font:400 25px/1.2 var(--fig)}#nsSet button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:700px){#nsBox{height:52vh;min-height:320px}}
 /* QR */
 #qr h2{font:400 22px/1.35 var(--serif);letter-spacing:-.04em}#uOut{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 60px;min-height:min(520px,calc(100vh - 240px));text-align:center}
 #uQr{padding:0;border-radius:8px}#uQr:hover{outline:2px solid var(--line)}#uQr svg{display:block;width:min(80vw,56vh,460px);height:auto}#uCntL{font-size:21px}#uUrl{flex:1 0 100%;font-size:16px;color:var(--sub);overflow-wrap:anywhere}
@@ -296,6 +303,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <a class="tile" href="#score"><svg viewBox="0 0 220 130" aria-hidden="true"><path class="f" d="M28 122H192"></path><path class="go1" pathLength="1" d="M50 122V74"></path><circle cx="50" cy="74" r="3.5" fill="#1d2433"></circle><path class="go1" pathLength="1" d="M90 122V20"></path><circle class="d" cx="90" cy="20" r="4"></circle><path class="go1" pathLength="1" d="M130 122V54"></path><circle cx="130" cy="54" r="3.5" fill="#1d2433"></circle><path class="go1" pathLength="1" d="M170 122V92"></path><circle cx="170" cy="92" r="3.5" fill="#1d2433"></circle></svg><b>점수판</b><span>모둠 점수를 기록해요</span></a>
 <a class="tile" href="#quiz"><svg viewBox="0 0 220 130" aria-hidden="true"><rect class="f" x="26" y="74" width="40" height="50" rx="5"></rect><rect class="f" x="90" y="74" width="40" height="50" rx="5"></rect><rect class="f" x="154" y="74" width="40" height="50" rx="5"></rect><path class="go1" pathLength="1" d="M46 74C46 40 74 24 103 20"></path><path class="go1" pathLength="1" d="M110 74V28"></path><path class="go1" pathLength="1" d="M174 74C174 40 146 24 117 20"></path><path d="M38 100L44 106L55 93M102 100L108 106L119 93M166 100L172 106L183 93"></path><circle class="d" cx="110" cy="18" r="4"></circle></svg><b>퀴즈</b><span>학생이 패드로 답을 내요</span></a>
 <a class="tile" href="#qr"><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M65 20h30v30h-30z"></path><path class="f" d="M74 29h12v12h-12z"></path><path d="M125 20h30v30h-30z"></path><path class="f" d="M134 29h12v12h-12z"></path><path d="M65 80h30v30h-30z"></path><path class="f" d="M74 89h12v12h-12z"></path><path class="go1" pathLength="1" d="M110 20V65H65M110 80V110M125 65H155M125 80H140V95H155V110"></path><circle class="d" cx="125" cy="110" r="4"></circle></svg><b>QR</b><span>주소를 QR코드로 바꿔요</span></a>
+<a class="tile" href="#noise"><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M38 60.0V70.0"></path><path class="f" d="M50 55.0V75.0"></path><path d="M62 48.0V82.0"></path><path class="f" d="M74 39.0V91.0"></path><path d="M86 50.0V80.0"></path><path class="f" d="M98 33.0V97.0"></path><path d="M110 21.0V109.0"></path><path class="f" d="M122 36.0V94.0"></path><path d="M134 47.0V83.0"></path><path class="f" d="M146 29.0V101.0"></path><path d="M158 43.0V87.0"></path><path class="f" d="M170 53.0V77.0"></path><path d="M182 59.0V71.0"></path><path class="go1" pathLength="1" d="M20 21H200"></path><circle class="d" cx="110" cy="21" r="4"></circle></svg><b>소음측정기</b><span>시끄러우면 그림이 멈춰요</span></a>
 </div>
 </main>
 
@@ -407,6 +415,17 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 지구는 둥글다. (O)"></textarea><p class="note">정답에는 별표(*)를 붙이거나 아래에 '답:'을 적어요. 정답이 없어도 돼요.</p><button type="button" class="sec" id="zAi">AI에게 부탁할 말 복사</button></div>
 <div class="stage"><h2 id="zFound" role="status"></h2><p class="note">정답이 다르면 맞는 보기를 눌러 바꿔요. 정답이 보이니 TV에 비치지 않을 때 준비하세요.</p><ol id="zList"></ol><p class="zerr" id="zErr4" role="alert"></p><div class="btns"><button type="button" class="sec" id="zPrepX">돌아가기</button><button type="button" class="go" id="zSave">이대로 준비하기</button></div></div></div>
 <div id="zStu" hidden><p class="note" id="zMe"></p><h2 class="zask" id="zAsk3"></h2><img class="zpic" alt="질문 그림" hidden><div id="zBody"></div><p class="zerr" id="zErr3" role="alert"></p></div>
+</main>
+
+<main id="noise" hidden>
+<div class="head"><h1>소음측정기</h1></div>
+<div class="two"><div class="stage"><div id="nsBox"><p id="nsSay" role="status"></p></div></div>
+<div class="side" id="nsSide"><div id="nsNow"><b id="nsDb">–</b><span>dB (어림값)</span></div><div id="nsBar" aria-hidden="true"><i></i><b></b></div>
+<button type="button" class="go" id="nsGo">측정 시작</button><p class="zerr" id="nsErr" role="alert"></p>
+<div id="nsSet" role="group" aria-label="활동에 맞는 기준"><button type="button" data-n="60"><b>60</b>조용한 활동</button><button type="button" data-n="70"><b>70</b>발표, 짝 활동</button><button type="button" data-n="75"><b>75</b>모둠 활동</button></div>
+<div class="row"><span class="lab" style="flex:none">기준</span><div class="step" data-k="nsMax" data-min="30" data-max="100" data-u="dB"></div></div>
+<div class="row"><span class="lab" style="flex:none">마이크 보정</span><div class="step" data-k="nsFix" data-min="-40" data-max="40" data-u="dB"></div></div>
+<p class="note">컴퓨터마다 마이크가 달라 숫자가 다를 수 있어요. 소음계나 휴대폰 앱과 비교해 보정으로 맞춰요. 소리는 녹음하거나 보내지 않아요.</p></div></div>
 </main>
 
 <main id="qr" hidden>
@@ -666,7 +685,7 @@ const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---- 저장: 이 브라우저에만 남는다 ---- */
 const S={tMode:'timer',tTotal:300,dMode:'pin',ptype:'num',from:'1',to:'24',ex:'',names:'',count:1,rank:3,rule:'first',course:'0',noRep:true,drawn:[],
-  gMode:'n',gCount:6,gSize:4,groups:[],teams:5,five:false,board:[],level:'0',xBest:[0,0,0],cMode:'see',cGoal:5,cBest:{},seen:[],zNames:true,sound:true};
+  gMode:'n',gCount:6,gSize:4,groups:[],teams:5,five:false,board:[],level:'0',xBest:[0,0,0],cMode:'see',cGoal:5,cBest:{},seen:[],zNames:true,nsMax:60,nsFix:0,sound:true};
 try{const o=JSON.parse(localStorage.getItem('class-tools')||'{}');for(const k in S)if(o[k]!=null&&typeof o[k]===typeof S[k])S[k]=o[k]}catch(e){}
 /* 기본이 4모둠에서 5모둠으로 바뀜: 전에 저장된 4모둠은 한 번만 5모둠으로 맞춘다 */
 if(!S.five){if(S.teams===4)S.teams=5;S.five=true}
@@ -940,6 +959,24 @@ $('zBody').onsubmit=e=>{e.preventDefault();zSend($('zAns').value.trim())};
 /* 화면에 들어올 때: 하던 방이 있으면 이어 간다. 주소에 방 번호가 있으면 채워 둔다 */
 const zShowUp=()=>{const c=location.hash.split('/')[1]||'';if(Z.s){zFace('host');zHost();if(!Z.stop)zWatch();return}zFace('gate');if(/^\d{4}$/.test(c))$('zCode').value=c;const m=zKeep('oh-quiz');$('zLogin').hidden=!!c;
   if(m?.code&&(!c||c===m.code)){Z.me=m;zEnter(m.code,m.name).catch(()=>{})}else if(c)$('zName').focus()};
+/* ---- 소음측정기: 기준을 넘으면 첫 화면의 점, 선 그림이 멈추고, 조용해지면 이어서 움직인다 ----
+   브라우저는 마이크의 실제 음압을 알 수 없어 디지털 크기에 100을 더한 어림값을 쓴다. 소리는 크기만 재고 저장하거나 보내지 않는다 */
+const NS={on:null,raf:0,e:0,was:0,side:0,loud:false,shown:0};
+const nsShow=()=>{all('#nsSet button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.nsMax));$('nsBar').style.setProperty('--m',lim((S.nsMax-20)/90,0,1));$('nsGo').textContent=NS.on?'측정 멈추기':'측정 시작';$('nsBox').classList.toggle('loud',NS.loud);$('nsSide').classList.toggle('nsLoud',NS.loud);L.stop=NS.loud;
+  $('nsSay').textContent=!NS.on?'측정 시작을 눌러 주세요':NS.loud?'쉿! 조용해지면 다시 움직여요':'';if(!NS.on){$('nsDb').textContent='–';$('nsBar').style.setProperty('--p',0)}};
+const nsOff=()=>{cancelAnimationFrame(NS.raf);NS.on?.src.disconnect();NS.on?.st.getTracks().forEach(t=>t.stop());NS.on=null;NS.loud=false;NS.ask=0};
+const nsTick=now=>{if(!NS.on)return;NS.raf=requestAnimationFrame(nsTick);const{an,buf}=NS.on,h=Math.min(.25,(now-NS.was)/1000);NS.was=now;an.getFloatTimeDomainData(buf);let q=0;for(const v of buf)q+=v*v;q/=buf.length;
+  /* 데시벨로 바꾼 뒤 고르게 한다. 세기로 평균하면 쿵 소리 한 번이 오래 남는다 */
+  const at=10*Math.log10(q+1e-10)+100;NS.e+=(at-NS.e)*(1-Math.exp(-h/.4));const db=lim(NS.e+S.nsFix,0,130);
+  /* 기침 한 번에 멈추거나 깜빡이지 않도록 0.6초 이어질 때만 바꾼다 */
+  const over=db>S.nsMax;NS.side=over===NS.loud?0:NS.side+h;if(NS.side>.6){NS.side=0;NS.loud=over;nsShow()}
+  $('nsBar').style.setProperty('--p',lim((db-20)/90,0,1));if(now-NS.shown>250){NS.shown=now;$('nsDb').textContent=Math.round(db)}};
+$('nsGo').onclick=async()=>{$('nsErr').textContent='';if(NS.on){nsOff();return nsShow()}const id=NS.ask=Date.now();wake();
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(NS.ask!==id||view!=='noise')return st.getTracks().forEach(t=>t.stop());
+    await ac.resume();const src=ac.createMediaStreamSource(st),hp=ac.createBiquadFilter(),an=ac.createAnalyser();hp.type='highpass';hp.frequency.value=150;an.fftSize=4096;src.connect(hp).connect(an);NS.on={st,src,an,buf:new Float32Array(an.fftSize)};NS.e=0;NS.side=0;NS.was=performance.now();
+    st.getTracks()[0].onended=()=>{if(NS.on?.st!==st)return;nsOff();nsShow();$('nsErr').textContent='마이크 연결이 끊겼어요. 다시 시작해 주세요'};jump(0);nsShow();nsTick(performance.now())}
+  catch(e){$('nsErr').textContent=e.name==='NotAllowedError'?'마이크를 쓸 수 없어요. 주소창 왼쪽 단추에서 마이크를 허용해 주세요':e.name==='NotFoundError'?'마이크를 찾지 못했어요. 마이크를 연결해 주세요':'마이크를 켜지 못했어요. 다른 프로그램이 쓰고 있는지 확인해 주세요'}};
+$('nsSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.nsMax=+b.dataset.n;save();sync();nsShow()};on.nsMax=on.nsFix=()=>nsShow();
 /* ---- QR: 주소를 QR코드로 만든다 ----
    비밀번호를 넣으면 QR코드가 go.html을 잠깐 거쳐 가게 해서 몇 명이 들어왔는지 센다. 넣지 않으면 주소를 그대로 담는다.
    세는 QR은 퀴즈와 같은 저장소에 u로 시작하는 이름으로 둔다. at을 먼 뒤로 두어 언제 찍어도 세고, 선생님이 지울 때까지 남는다 */
@@ -1339,7 +1376,7 @@ const fz=Float32Array.from({length:N*3},()=>Math.random()*2-1),dust=Array.from({
 /* 바뀌는 동안에도 선이 매끄럽게 굽이치도록 하는 완만한 흔들림 */
 const sway=Float32Array.from({length:N*3},(_,j)=>{const a=Math.floor(j/3)/N*6.283,c=j%3;return Math.sin(a*2+c*2.1)*.6+Math.sin(a*5+c*1.3)*.4});
 const pose=new Float32Array(N*3),SX=new Float32Array(N),SY=new Float32Array(N),SZ=new Float32Array(N);
-const L={s:0,k:1,wait:0,from:SHAPE[4],yaw:0,pit:0,vy:0,vp:0,free:9,base:[0,0],t:0,ink:1};
+const L={s:0,k:1,wait:0,from:SHAPE[4],yaw:0,pit:0,vy:0,vp:0,free:9,base:[0,0],t:0,ink:1,stop:false},inLine=()=>view==='home'||view==='noise';
 const ptr={x:0,y:0,sx:0,sy:0,on:0,want:0};let lw=0,lh=0,hold=null,lineRaf=0,lineWas=0;
 const stepShow=()=>[...$('steps').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===L.s));
 cv.setAttribute('aria-label',`작은 점 하나가 선이 되고, 그 선이 ${tour.join(', ')} 모양으로 바뀌는 그림`);
@@ -1375,6 +1412,7 @@ const lineDraw=()=>{
   g.fillStyle='rgba(224,98,27,.14)';g.beginPath();g.arc(SX[h],SY[h],r*2.5,0,7);g.fill();g.fillStyle='#e0621b';g.beginPath();g.arc(SX[h],SY[h],r,0,7);g.fill();
 };
 const lineTick=now=>{
+  if(L.stop){lineWas=now;lineRaf=requestAnimationFrame(lineTick);return}
   const h=Math.min(.05,(now-lineWas)/1000||0),still=calm();lineWas=now;if(!still)L.t+=h;
   const e=1-Math.exp(-h*7);ptr.sx+=(ptr.x-ptr.sx)*e;ptr.sy+=(ptr.y-ptr.sy)*e;ptr.on+=((ptr.want&&!still?1:0)-ptr.on)*e;
   if(!still){if(L.k<1)L.k=Math.min(1,L.k+h/2.1);else if(!hold){L.wait+=h;if(L.wait>HOLD[L.s])next()}}
@@ -1382,31 +1420,32 @@ const lineTick=now=>{
   if(!hold){L.free+=h;if(still)L.vy=L.vp=0;else if(L.free>2.2){const home=Math.round(L.yaw/6.2832)*6.2832;L.vy+=(home-L.yaw)*2.4*h;L.vp+=-L.pit*2.4*h}
     const f=Math.exp(-h*(L.free>2.2?2.8:1.5));L.vy*=f;L.vp*=f;L.yaw+=L.vy*h;L.pit=lim(L.pit+L.vp*h,-1.2,1.2)}
   lineDraw();lineRaf=requestAnimationFrame(lineTick)};
-const lineOn=v=>{cancelAnimationFrame(lineRaf);hold=null;sc.classList.remove('held');if(!v)return;lineSize();if(calm()){L.s=4;L.k=1;L.from=SHAPE[4]}stepShow();lineWas=performance.now();lineRaf=requestAnimationFrame(lineTick)};
-new ResizeObserver(()=>{if(view==='home'){lineSize();if(lw)lineDraw()}}).observe(cv);
+/* 소음측정기에서도 같은 그림을 쓴다. 화면을 옮길 때 그림판을 그쪽으로 옮긴다 */
+const lineOn=v=>{L.stop=false;(view==='noise'?$('nsBox'):$('home')).prepend(cv,sc);cancelAnimationFrame(lineRaf);hold=null;sc.classList.remove('held');if(!v)return;lineSize();if(calm()){L.s=4;L.k=1;L.from=SHAPE[4]}stepShow();lineWas=performance.now();lineRaf=requestAnimationFrame(lineTick)};
+new ResizeObserver(()=>{if(inLine()){lineSize();if(lw)lineDraw()}}).observe(cv);
 const pt=e=>{const b=cv.getBoundingClientRect();ptr.x=e.clientX-b.left;ptr.y=e.clientY-b.top;if(ptr.on<.05){ptr.sx=ptr.x;ptr.sy=ptr.y}ptr.want=1};
-addEventListener('pointermove',e=>{if(view!=='home')return;pt(e);
+addEventListener('pointermove',e=>{if(!inLine())return;pt(e);
   if(hold&&e.pointerId===hold.id){const t=performance.now(),d=Math.max(.008,(t-hold.t)/1000),dx=(e.clientX-hold.x)*.0075,dy=(e.clientY-hold.y)*.005;L.yaw+=dx;L.pit=lim(L.pit+dy,-1.2,1.2);L.vy=L.vy*.6+dx/d*.4;L.vp=L.vp*.6+dy/d*.4;hold.x=e.clientX;hold.y=e.clientY;hold.t=t}});
 sc.addEventListener('pointerdown',e=>{if(e.button)return;pt(e);L.vy=L.vp=0;hold={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};sc.classList.add('held');try{sc.setPointerCapture(e.pointerId)}catch(_){}});
 const drop=e=>{if(e.pointerType==='touch')ptr.want=0;if(!hold||e.pointerId!==hold.id)return;if(performance.now()-hold.t>90)L.vy=L.vp=0;L.vy=lim(L.vy,-7,7);L.vp=lim(L.vp,-4,4);hold=null;L.free=0;sc.classList.remove('held')};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 document.documentElement.addEventListener('pointerleave',()=>ptr.want=0);
-sc.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const u=e.deltaMode?30:1;
+sc.addEventListener('wheel',e=>{if(e.ctrlKey||view!=='home')return;e.preventDefault();const u=e.deltaMode?30:1;
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){L.vy=lim(L.vy-e.deltaX*u*.025,-7,7);L.free=0;return}
   if(calm())return;L.k+=lim(e.deltaY*u,-120,120)*.0016;L.wait=Math.min(L.wait,0);
   if(L.k>=1&&e.deltaY>0){const over=L.k-1;if(over>.02)next();else L.k=1}else if(L.k<0)prev()},{passive:false});
 
 /* ---- 화면 이동 ---- */
-const V={timer:'타이머',draw:'랜덤 뽑기',finger:'Finger',groups:'모둠 편성기',score:'점수판',quiz:'퀴즈',qr:'QR',tenbox:'텐 박스',chrono:'시간 맞히기'},LIST={class:['timer','draw','finger','groups','score','quiz','qr'],play:['tenbox','chrono']};let view='';
+const V={timer:'타이머',draw:'랜덤 뽑기',finger:'Finger',groups:'모둠 편성기',score:'점수판',quiz:'퀴즈',qr:'QR',noise:'소음측정기',tenbox:'텐 박스',chrono:'시간 맞히기'},LIST={class:['timer','draw','finger','groups','score','quiz','qr','noise'],play:['tenbox','chrono']};let view='';
 const route=()=>{
   const v=location.hash.slice(1).split('/')[0],next=V[v]||LIST[v]||v==='notes'?v:'home';if(next===view){if(view==='quiz'&&Z.mode==='gate')zShowUp();return}
-  if(view==='draw')stopDraw();if(view==='notes')notesView(false);if(view==='quiz'&&Z.mode!=='host')zOff();if(view==='qr')uOff();if(view==='tenbox')xPause();if(view==='chrono'&&cFrom)cReset();
+  if(view==='draw')stopDraw();if(view==='notes')notesView(false);if(view==='quiz'&&Z.mode!=='host')zOff();if(view==='qr')uOff();if(view==='noise')nsOff();if(view==='tenbox')xPause();if(view==='chrono'&&cFrom)cReset();
   view=next;const kind=LIST[view]?view:Object.keys(LIST).find(k=>LIST[k].includes(view));all('main').forEach(m=>m.hidden=m.id!==view);$('wrap').className='wrap'+(kind==='play'?' play':'');
   all('#menu a').forEach(a=>a.hash==='#'+(kind||view)?a.setAttribute('aria-current',V[view]?'true':'page'):a.removeAttribute('aria-current'));
   $('nav').innerHTML=!V[view]?'':LIST[kind].map(k=>`<a href="#${k}"${k===view?' aria-current="page"':''}>${V[k]}</a>`).join('');
   document.querySelector('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});
   document.querySelector(`#${view} .slot`)?.append($('people'));$('people').hidden=view!=='draw'&&view!=='groups';
-  if(view==='draw')drawReset();if(view==='groups'){pick=null;gShow()}if(view==='timer'&&!tEnd&&(tDone||tLeft===S.tTotal*1000)){tClock=true;tDone=false;tLeft=S.tTotal*1000}if(view==='finger')fOpen();if(view==='quiz')zShowUp();if(view==='qr'){uFresh();uWatch();$('uIn').focus()}if(view==='score')sShow();if(view==='tenbox'&&!X.on)xReady();if(view==='chrono')cReset();tShow();scrollTo(0,0);lineOn(view==='home');if(view==='notes')notesView(true);
+  if(view==='draw')drawReset();if(view==='groups'){pick=null;gShow()}if(view==='timer'&&!tEnd&&(tDone||tLeft===S.tTotal*1000)){tClock=true;tDone=false;tLeft=S.tTotal*1000}if(view==='finger')fOpen();if(view==='quiz')zShowUp();if(view==='qr'){uFresh();uWatch();$('uIn').focus()}if(view==='score')sShow();if(view==='tenbox'&&!X.on)xReady();if(view==='chrono')cReset();tShow();scrollTo(0,0);lineOn(inLine());if(view==='noise')nsShow();if(view==='notes')notesView(true);
 };
 addEventListener('hashchange',route);
 sync();icon();showPeople();on.tMode();wShow();route();wTick();
