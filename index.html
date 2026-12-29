@@ -946,6 +946,8 @@ const zShowUp=()=>{const c=location.hash.split('/')[1]||'';if(Z.s){zFace('host')
 const U={s:null,all:{},id:'',stop:null},uDay=36e5*24;
 const uClean=t=>{t=t.trim();if(!t)return'';try{const u=new URL(/^[a-z][a-z0-9+.-]*:/i.test(t)&&!/^[^/:]+\.[^/:]+:\d/.test(t)?t:'https://'+t);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')&&!/\s/.test(t)?u.href:''}catch(e){return''}};
 const uName=v=>{try{const u=new URL(v);return u.hostname.replace(/^www\./,'')+(u.pathname+u.search).replace(/\/$/,'')}catch(e){return v}};
+/* 들어올 때마다 주소 칸을 비운다. 뒤로 가기로 돌아온 때도 같다 */
+const uFresh=()=>{$('uIn').value=$('uErr').textContent=''};addEventListener('pageshow',e=>{if(e.persisted)uFresh()});
 const uOff=()=>{U.stop?.();U.stop=null};
 const uShow=()=>{const o=U.all[U.id],n=zLen(o?.who);$('uCntB').hidden=!o;if(o){$('uCnt').textContent=n;$('uCntL').textContent='명이 접속했어요'}
   const l=Object.entries(U.all).sort((a,b)=>b[1].pub.c-a[1].pub.c),h=l.map(([k,v])=>`<li><button type="button" class="u1" data-u="${k}"${k===U.id?' aria-current="true"':''}><span>${esc(uName(v.pub.url))}</span><b>${zLen(v.who)}명</b></button><button type="button" class="u2" data-x="${k}" aria-label="지우기">×</button></li>`).join('');
@@ -961,7 +963,7 @@ $('uForm').onsubmit=async e=>{e.preventDefault();const b=$('uGo'),url=uClean($('
 $('uQr').onclick=()=>qrOpen($('uQr'),'oh-qr',t=>$('uErr').textContent=t);
 $('uList').onclick=async e=>{const o=e.target.closest('[data-u]'),x=e.target.closest('[data-x]');if(o){$('uErr').textContent='';uSee(o.dataset.u,U.all[o.dataset.u].pub.url)}if(!x)return;const k=x.dataset.x;
   if(x.textContent!=='지우기'){x.textContent='지우기';x.style.cssText='width:auto;font-size:16px;color:#b3261e';setTimeout(()=>{x.textContent='×';x.style.cssText=''},3000);return}
-  try{await C.db('quiz/'+k,U.s,{method:'DELETE'});delete U.all[k];if(U.id===k){uOff();U.id='';$('uOut').hidden=true;$('uNone').hidden=false}uShow()}catch(e){$('uErr').textContent='지우지 못했어요. 인터넷 연결을 확인해 주세요'}};
+  try{await C.db('quiz/'+k,U.s,{method:'DELETE'});delete U.all[k];if(U.id===k){uOff();U.id='';$('uOut').hidden=true;$('uNone').hidden=false;uFresh()}uShow()}catch(e){$('uErr').textContent='지우지 못했어요. 인터넷 연결을 확인해 주세요'}};
 /* ---- Finger: 올려 둔 손가락 가운데 한 명을 뽑는다. 손가락이 늘거나 줄면 5초를 다시 센다 ---- */
 const fx=$('fCv').getContext('2d'),F={on:new Map(),t0:0,win:null,at:0,said:0,raf:0,ready:true,down:new Set(),held:new Set()},F_SEC=5,F_SHOW=3;
 const fSay=()=>{const n=F.on.size;$('fMsg').textContent=F.win?F.win.w.no+'번이 뽑혔어요!\n손을 모두 떼어 주세요':n>1?'손가락을 떼지 말고 기다려요':n?'한 명 더 올려 주세요':'모두 손가락을 하나씩 올려 주세요'+(navigator.maxTouchPoints?'':'\n휴대폰이나 패드에서 열어 주세요. 컴퓨터에서는 마우스로 눌러 볼 수 있어요')};
@@ -1404,7 +1406,7 @@ const route=()=>{
   $('nav').innerHTML=!V[view]?'':LIST[kind].map(k=>`<a href="#${k}"${k===view?' aria-current="page"':''}>${V[k]}</a>`).join('');
   document.querySelector('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});
   document.querySelector(`#${view} .slot`)?.append($('people'));$('people').hidden=view!=='draw'&&view!=='groups';
-  if(view==='draw')drawReset();if(view==='groups'){pick=null;gShow()}if(view==='timer'&&!tEnd&&(tDone||tLeft===S.tTotal*1000)){tClock=true;tDone=false;tLeft=S.tTotal*1000}if(view==='finger')fOpen();if(view==='quiz')zShowUp();if(view==='qr'){uWatch();$('uIn').focus()}if(view==='score')sShow();if(view==='tenbox'&&!X.on)xReady();if(view==='chrono')cReset();tShow();scrollTo(0,0);lineOn(view==='home');if(view==='notes')notesView(true);
+  if(view==='draw')drawReset();if(view==='groups'){pick=null;gShow()}if(view==='timer'&&!tEnd&&(tDone||tLeft===S.tTotal*1000)){tClock=true;tDone=false;tLeft=S.tTotal*1000}if(view==='finger')fOpen();if(view==='quiz')zShowUp();if(view==='qr'){uFresh();uWatch();$('uIn').focus()}if(view==='score')sShow();if(view==='tenbox'&&!X.on)xReady();if(view==='chrono')cReset();tShow();scrollTo(0,0);lineOn(view==='home');if(view==='notes')notesView(true);
 };
 addEventListener('hashchange',route);
 sync();icon();showPeople();on.tMode();wShow();route();wTick();
