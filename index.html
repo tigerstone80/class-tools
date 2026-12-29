@@ -145,7 +145,7 @@ h1{font:400 34px/1.35 var(--serif);letter-spacing:-.04em}
 #zWait{min-height:min(520px,calc(100vh - 220px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 #zCnt{font-size:clamp(96px,17vw,220px);line-height:1}#zCntL{font-size:20px;color:var(--sub)}#zWait .rail{margin-top:22px}#zWait .rail i,#zWait .rail b{transition:.4s}
 #zRows{display:grid;gap:8px}.zrow{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 16px;width:100%;min-height:52px;padding:5px 18px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:20px;overflow:hidden;background:linear-gradient(#e9ecf2,#e9ecf2) 0 0/calc(var(--p)*100%) 100% no-repeat #fff}
-.zrow:hover{border-color:var(--ink)}.zrow i{font:400 26px var(--fig);min-width:20px}.zrow span{overflow-wrap:anywhere}.zrow b{font:400 28px var(--fig)}.zrow small{grid-column:1/-1;font-size:15px;color:var(--sub);overflow-wrap:anywhere}
+.zrow:hover{border-color:var(--ink)}.zrow i{font:400 26px var(--fig);min-width:20px}.zrow span{overflow-wrap:anywhere}.zrow b{font:400 28px var(--fig)}.zrow .nm{max-width:46vw;font-size:20px;font-weight:500;line-height:1.35;font-family:inherit;text-align:right;overflow-wrap:anywhere}.zrow small{grid-column:2/-1;padding-bottom:4px;font-size:18px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .zrow[aria-pressed=true]{border:2px solid var(--dot);background-image:linear-gradient(#fbdcc9,#fbdcc9)}.zrow[aria-pressed=true] b{color:#b8480c}
 .zline{display:flex;gap:6px}.zline .zx{flex:none;width:44px;font-size:22px;color:var(--sub)}
 .zpic{display:block;max-width:100%;max-height:46vh;margin:0 auto;border:1px solid var(--line);border-radius:12px;object-fit:contain}.zpic[hidden]{display:none}#zRes .zpic{max-height:26vh;margin-bottom:16px}#zStu .zpic{max-height:none}#zWait.has #zCnt{font-size:clamp(56px,7vw,92px)}#zWait.has{gap:8px}
@@ -359,7 +359,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <main id="quiz" hidden>
 <div class="head"><h1>퀴즈</h1><div class="btns" id="zTop" hidden><span class="note" id="zSt" role="status"></span><button type="button" class="sec" id="zEnd">답 지우고 끝내기</button></div></div>
 <div id="zGate" class="zgate">
-<form id="zJoin"><h2>학생</h2><p class="note">선생님 화면에 보이는 네 자리 번호를 넣어요</p>
+<form id="zJoin"><h2>학생</h2><p class="note">선생님 화면에 보이는 네 자리 번호를 넣어요. 답을 공개하면 번호나 별명도 함께 보여요</p>
 <label class="lab">방 번호<input id="zCode" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
 <label class="lab">출석번호나 별명<input id="zName" maxlength="8" autocomplete="off" required></label>
 <p class="zerr" id="zErr" role="alert"></p><button class="go" id="zIn">들어가기</button></form>
@@ -380,7 +380,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <div id="zLaunch" class="side">
 <div id="zDeck"><button type="button" class="go" id="zGo"></button><p id="zGoT"></p><div id="zDots" aria-label="준비한 문제 고르기"></div></div>
 <div id="zQuick"><h2 id="zQh"></h2><p class="note" id="zQn"></p>
-<button type="button" id="zPicB"><b>그림 넣기</b><span>캡처한 뒤 누르면 바로 나와요 (Ctrl+V도 돼요)</span></button><p class="zerr" id="zErr5" role="alert"></p>
+<button type="button" id="zPicB"><b>그림 넣기</b><span>캡처한 뒤 누르거나 Ctrl+V</span></button><p class="zerr" id="zErr5" role="alert"></p>
 <div class="zq"><button type="button" data-z="ox"><b>O / X</b></button><button type="button" data-z="yn"><b>찬성 / 반대</b></button><button type="button" data-z="text"><b>짧은 글</b></button></div>
 <div class="zn"><span>번호로 고르기</span><div><button type="button" data-z="2">2</button><button type="button" data-z="3">3</button><button type="button" data-z="4">4</button><button type="button" data-z="5">5</button><button type="button" data-z="6">6</button><button type="button" data-z="7">7</button><button type="button" data-z="8">8</button></div></div></div>
 <div class="zadd"><button type="button" id="zFileB"><b>그림 파일</b><span>저장한 그림 고르기</span></button><button type="button" id="zPrepB"><b id="zPrepT"></b><span>한꺼번에 붙여 넣기</span></button><input type="file" id="zFile" accept="image/*" hidden></div>
@@ -648,7 +648,7 @@ const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---- 저장: 이 브라우저에만 남는다 ---- */
 const S={tMode:'timer',tTotal:300,dMode:'pin',ptype:'num',from:'1',to:'24',ex:'',names:'',count:1,rank:3,rule:'first',course:'0',noRep:true,drawn:[],
-  gMode:'n',gCount:6,gSize:4,groups:[],teams:5,five:false,board:[],level:'0',xBest:[0,0,0],cMode:'see',cGoal:5,cBest:{},seen:[],sound:true};
+  gMode:'n',gCount:6,gSize:4,groups:[],teams:5,five:false,board:[],level:'0',xBest:[0,0,0],cMode:'see',cGoal:5,cBest:{},seen:[],zNames:true,sound:true};
 try{const o=JSON.parse(localStorage.getItem('class-tools')||'{}');for(const k in S)if(o[k]!=null&&typeof o[k]===typeof S[k])S[k]=o[k]}catch(e){}
 /* 기본이 4모둠에서 5모둠으로 바뀜: 전에 저장된 4모둠은 한 번만 5모둠으로 맞춘다 */
 if(!S.five){if(S.teams===4)S.teams=5;S.five=true}
@@ -768,7 +768,7 @@ $('dGo').onclick=()=>{
 /* ---- 퀴즈: 학생은 패드로 답을 내고, 선생님은 한꺼번에 공개한다 ----
    방은 '기록' 계정으로 로그인한 선생님만 열 수 있다. 학생은 로그인 없이 자기 답을 넣을 수만 있고, 다른 답은 읽지 못한다(Firebase 규칙).
    방 하나는 pub(누구나 읽는 진행 상태), who(들어온 학생), a(답)로 이루어지고 끝내면 통째로 지운다. */
-const C=window.ohCloud,Z={mode:'',s:null,code:'',R:{},stop:null,names:false,hide:new Set(),me:null,N:{},shot:'',pic:{}},zKeep=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const C=window.ohCloud,Z={mode:'',s:null,code:'',R:{},stop:null,hide:new Set(),me:null,N:{},shot:'',pic:{}},zKeep=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const zNorm=v=>String(v).toLowerCase().replace(/\s+/g,''),zLen=o=>Object.keys(o||{}).length;
 /* 붙여 넣은 글을 문제로 나눈다. 한글, PPT, AI가 준 글처럼 번호 모양이 제각각이어도 되도록 줄의 모양을 보고 판단한다 */
 const zParse=src=>{const L=[],Q=[],STAR=/^\s*[*★✓✔]+\s*|\s*(?:[*★✓✔]+|\(정답\))\s*$/g,CIR='①②③④⑤⑥⑦⑧⑨⑩',ORD={가:'가나다라마바사아자차',ㄱ:'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ',a:'abcdefghij'};
@@ -828,7 +828,7 @@ $('zLogin').onsubmit=async e=>{e.preventDefault();const b=$('zOpen');if(b.disabl
     const live=Object.keys(all).find(k=>all[k].pub?.at>Date.now()-6*36e5);Z.code=live||String(1000+rnd(9000));
     /* 준비한 문제(next)만 남기고 지난 방은 지운다 */
     if(!live)await zPatch('quiz',{...Object.fromEntries(Object.keys(all).filter(k=>k!=='next').map(k=>[k,null])),[Z.code]:{pub:{at:{'.sv':'timestamp'},c:0}}},s);
-    Z.s=s;Z.R=live?all[live]:{pub:{at:Date.now(),c:0}};Z.N=all.next||{};Z.names=Z.prep=false;$('zPw').value='';$('zQr').innerHTML=qr(location.origin+location.pathname+'#quiz/'+Z.code);if(view!=='quiz')return;zFace('host');zHost();zWatch()}
+    Z.s=s;Z.R=live?all[live]:{pub:{at:Date.now(),c:0}};Z.N=all.next||{};Z.prep=false;$('zPw').value='';$('zQr').innerHTML=qr(location.origin+location.pathname+'#quiz/'+Z.code);if(view!=='quiz')return;zFace('host');zHost();zWatch()}
   catch(x){$('zErr2').textContent=x.say||C.why(x)}finally{b.disabled=false}};
 const zPatch=(path,p,s=Z.s)=>C.db(path,s,{method:'PATCH',body:JSON.stringify(p)});
 const zPub=async(p,path=`quiz/${Z.code}/pub`)=>{$('zSt').textContent='';try{await zPatch(path,p);return true}catch(e){$('zSt').textContent='인터넷 연결을 확인해 주세요';return false}};
@@ -841,10 +841,13 @@ const zHost=()=>{if(Z.mode!=='host')return;const{pub,who,a}=Z.R,st=!pub.q?'set':
   $('zAsk1').textContent=$('zAsk2').textContent=pub.text||'';
   if(st==='get'){const o=pub.opt&&!pub.big&&!pub.img?pub.opt:[],h=o.map((t,i)=>`<p><i>${i+1}</i>${esc(t)}</p>`).join('');$('zOpts').hidden=!h;if($('zOpts').innerHTML!==h)$('zOpts').innerHTML=h;$('zWait').classList.toggle('has',!!(h||pub.img));$('zCnt').textContent=n;$('zCntL').textContent=`${Math.max(in_,n)}명 가운데 ${n}명이 냈어요`;$('zRail').style.setProperty('--p',n/Math.max(1,in_,n))}
   if(st==='res'){$('zRes').classList.toggle('im',!!pub.img&&pub.kind==='pick');const g=zGroups().filter(o=>!Z.hide.has(o.k)),ans=pub.ans||[],top=Math.max(1,...g.map(o=>o.by.length));
-    const h=g.map(o=>`<div class="zline"><button type="button" class="zrow" data-k="${esc(o.k)}" aria-pressed="${ans.includes(o.k)}" style="--p:${o.by.length/top}">${pub.kind==='pick'&&!pub.big?`<i>${o.k}</i>`:'<i></i>'}<span>${esc(o.t)}</span><b>${o.by.length}</b>${Z.names&&o.by.length?`<small>${esc([...o.by].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true})).join(', '))}</small>`:''}</button>${pub.kind==='text'?`<button type="button" class="zx" data-x="${esc(o.k)}" aria-label="이 답 가리기">×</button>`:''}</div>`).join('')||'<p class="none">낸 답이 없어요</p>';
-    if($('zRows').innerHTML!==h)$('zRows').innerHTML=h;$('zTip').textContent=pub.show?'정답: '+pub.show:!g.length||ans.length?'':'정답을 누르면 색이 바뀌고, 학생 패드에도 알려 줘요';$('zWho').textContent=Z.names?'이름 숨기기':'누가 냈는지'}};
+    const who=o=>[...o.by].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true})).map(n=>esc(/^\d+$/.test(n)?n+'번':n)).join(', ');
+    /* 이름은 인원수 자리에 쓰고, 네 명이 넘으면 아래 줄에 펼친다 */
+    const right=o=>{const n=o.by.length;return!S.zNames?`<b>${n}</b>`:n&&n<5?`<b class="nm">${who(o)}</b>`:`<b class="nm">${n}명</b>${n?`<small>${who(o)}</small>`:''}`};
+    const h=g.map(o=>`<div class="zline"><button type="button" class="zrow" data-k="${esc(o.k)}" aria-pressed="${ans.includes(o.k)}" style="--p:${o.by.length/top}">${pub.kind==='pick'&&!pub.big?`<i>${o.k}</i>`:'<i></i>'}<span>${esc(o.t)}</span>${right(o)}</button>${pub.kind==='text'?`<button type="button" class="zx" data-x="${esc(o.k)}" aria-label="이 답 가리기">×</button>`:''}</div>`).join('')||'<p class="none">낸 답이 없어요</p>';
+    if($('zRows').innerHTML!==h)$('zRows').innerHTML=h;$('zTip').textContent=pub.show?'정답: '+pub.show:!g.length||ans.length?'':'정답을 누르면 색이 바뀌고, 학생 패드에도 알려 줘요';$('zWho').textContent=S.zNames?'이름 숨기기':'이름 보이기'}};
 /* 문제 내기: 그림, 질문, 지난 답 지우기를 한 번에 보낸다. 정답은 공개할 때까지 선생님만 읽는 곳(key)에 둔다 */
-const zAsk=async(q,img='',more={})=>{if(Z.busy||Z.R.pub?.open)return false;Z.busy=true;const p=Z.R.pub,c=(p.c||0)+1,o=q.o||[],n=o.length||q.n||null,id='q'+c;Z.hide.clear();Z.names=false;
+const zAsk=async(q,img='',more={})=>{if(Z.busy||Z.R.pub?.open)return false;Z.busy=true;const p=Z.R.pub,c=(p.c||0)+1,o=q.o||[],n=o.length||q.n||null,id='q'+c;Z.hide.clear();
   const pub={at:p.at,c,q:id,kind:q.k,n,opt:o.length?o:null,big:q.big||null,text:q.t||'',img:img?id:null,open:true},key=q.a?.length?{ans:q.a.map(zNorm),show:q.k==='text'?q.a.join(', '):null}:null;
   try{return await zPub({[Z.code+'/pub']:pub,[Z.code+'/a']:null,[Z.code+'/key']:key,[Z.code+'i']:img?{pub:{q:id,d:img}}:null,...more},'quiz')}finally{Z.busy=false}};
 const zNow=()=>Math.min(Z.N.i||0,(Z.N.list||[]).length);
@@ -855,7 +858,7 @@ $('zGo').onclick=()=>{const i=zNow(),q=Z.N.list?.[i];if(q)zAsk(q,'',{'next/i':i+
 $('zDots').onclick=e=>{const b=e.target.closest('button');if(b)zPub({i:+b.dataset.i},'quiz/next')};
 $('zQuick').onclick=async e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z,q=z==='ox'?{k:'pick',big:true,o:['O','X']}:z==='yn'?{k:'pick',big:true,o:['찬성','반대']}:z==='text'?{k:'text'}:{k:'pick',n:+z};if(await zAsk(q,Z.shot))zShot('')};
 $('zShow').onclick=()=>{const k=Z.R.key;zPub({'pub/open':false,'pub/ans':k?.ans||null,'pub/show':k?.show||null},'quiz/'+Z.code)};
-$('zNext').onclick=()=>{Z.names=false;zPub({[Z.code+'/pub']:{at:Z.R.pub.at,c:Z.R.pub.c},[Z.code+'/a']:null,[Z.code+'/key']:null,[Z.code+'i']:null},'quiz')};
+$('zNext').onclick=()=>{zPub({[Z.code+'/pub']:{at:Z.R.pub.at,c:Z.R.pub.c},[Z.code+'/a']:null,[Z.code+'/key']:null,[Z.code+'i']:null},'quiz')};
 /* 그림: 붙여 넣은 화면을 줄여서 보낸다. 학생 패드는 그림이 있는 질문일 때 한 번만 받아 온다 */
 const zShot=d=>{Z.shot=d;$('zPicB').hidden=!!d;$('zErr5').textContent='';if(d)$('zShot').firstElementChild.src=d;else $('zShot').firstElementChild.removeAttribute('src');if(Z.mode==='host')zHost()};
 const zLoad=async f=>{$('zSt').textContent=$('zErr5').textContent='';let u='';try{u=URL.createObjectURL(f);const im=new Image;im.src=u;await im.decode();let w=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),d='';
@@ -884,7 +887,7 @@ $('zPrepB').onclick=()=>zPrep();$('zPrepX').onclick=zBack;$('zSrc').oninput=()=>
 $('zList').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const a=Z.draft[b.dataset.q],k=b.dataset.o;a.a=a.a.includes(k)?a.a.filter(x=>x!==k):a.big?[k]:[...a.a,k].sort((x,y)=>x-y);zList()};
 $('zSave').onclick=async()=>{const n=Z.draft.length?{list:Z.draft,src:$('zSrc').value.slice(0,20000),i:$('zSrc').value.startsWith((Z.N.src||'').trimEnd())&&Z.N.src?Math.min(zNow(),Z.draft.length):0}:null;$('zErr4').textContent='';try{await C.put('quiz/next',Z.s,n);Z.N=n?JSON.parse(JSON.stringify(n)):{};zBack()}catch(e){$('zErr4').textContent='저장하지 못했어요. 인터넷 연결을 확인해 주세요'}};
 $('zAi').onclick=async()=>{const t='초등학생에게 낼 문제를 5개 만들어 줘. 주제: (여기에 주제를 적기)\n아래 형식만 지키고 다른 설명은 쓰지 마. 문제 사이는 한 줄 띄우고, 정답 보기 끝에 *를 붙여.\n\n우리나라의 수도는?\n1. 부산\n2. 서울*\n3. 대구\n\n물이 끓는 온도는?\n답: 100도\n\n지구는 둥글다. (O)';try{await navigator.clipboard.writeText(t);$('zAi').textContent='복사했어요. AI에게 붙여 넣으세요'}catch(e){$('zAi').textContent='복사하지 못했어요'}setTimeout(()=>$('zAi').textContent='AI에게 부탁할 말 복사',2600)};
-$('zWho').onclick=()=>{Z.names=!Z.names;zHost()};
+$('zWho').onclick=()=>{S.zNames=!S.zNames;save();zHost()};
 $('zRows').onclick=e=>{const x=e.target.closest('[data-x]'),b=e.target.closest('[data-k]');if(x){Z.hide.add(x.dataset.x);return zHost()}if(!b)return;const k=b.dataset.k,a=Z.R.pub.ans||[],n=a.includes(k)?a.filter(v=>v!==k):[...a,k];zPub({ans:n.length?n:null})};
 $('zEnd').onclick=async()=>{const s=Z.s;try{await zPatch('quiz',{[Z.code]:null,[Z.code+'i']:null},s);zQuit('답을 모두 지우고 끝냈어요')}catch(e){$('zSt').textContent='끝내지 못했어요. 인터넷 연결을 확인해 주세요'}};
 
