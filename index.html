@@ -23,8 +23,8 @@ h1,h2,h3,p{margin:0;word-break:keep-all}
 /* 머리 */
 header{position:relative;z-index:1;display:flex;align-items:center;gap:20px;padding:20px 0}
 .logo{font:500 27px/1 var(--fig);letter-spacing:-.015em;white-space:nowrap}
-/* 이름의 O. 첫 화면의 점처럼 작은 점이 선을 따라 천천히 돈다 */
-.logo svg{width:.84em;height:.84em;margin:0 .05em 0 -.05em;vertical-align:-.07em;overflow:visible}.logo circle{fill:var(--dot)}.logo .o{fill:none;stroke:var(--dot);stroke-width:2.5}.logo .h{opacity:.2}.logo .p{stroke:#fff;stroke-width:1}.logo g{animation:orbit 12s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.logo g{animation:none}}
+/* 이름의 O. 작은 점이 O를 한 바퀴 돌고 h, s, s, a, m을 따라간 뒤 O로 돌아온다. 글자 선은 Jost 500에 맞춘 것 */
+.logo svg{position:relative;z-index:1;width:.84em;height:.84em;margin:0 .05em 0 -.05em;vertical-align:-.07em;overflow:visible}.logo circle{fill:var(--dot)}.logo .o{fill:none;stroke:var(--dot);stroke-width:2.5}.logo .h{opacity:.2}.logo .p{stroke:#fff;stroke-width:1}
 #menu,#nav{display:flex;gap:2px}
 #nav{overflow-x:auto;scrollbar-width:none}
 #menu a,#nav a{position:relative;flex:none;min-height:48px;padding:0 12px;display:flex;align-items:center;font-size:17px;color:var(--sub);white-space:nowrap;transition:color .2s}
@@ -281,7 +281,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <body>
 <div class="wrap" id="wrap">
 <header>
-<a class="logo" href="#home" aria-label="Ohssam"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle class="o" r="9"/><g><circle class="h" cy="-9" r="5.6"/><circle class="p" cy="-9" r="3.6"/></g></svg>hssam</a>
+<a class="logo" href="#home" aria-label="Ohssam"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle class="o" r="9"/><g><circle class="h" r="5.6"/><circle class="p" r="3.6"/><animateMotion dur="64s" repeatCount="indefinite" calcMode="paced" path="M9 0A9 9 0 0 1-9 0A9 9 0 0 1 9 0L17.0 -11.5V8.5V1.7C17.0 -1.2 18.9 -2.4 21.6 -2.4C24.4 -2.4 25.4 -0.9 25.4 2.0V8.5L30.3 6.5C31.7 8.0 33.1 9.0 35.0 9.0C37.1 9.0 38.3 7.8 38.3 6.2C38.3 2.2 31.5 3.4 31.5 -0.1C31.5 -1.6 32.7 -2.4 34.6 -2.4C36.1 -2.4 37.6 -1.8 38.7 -0.5L41.9 6.5C43.4 8.0 44.8 9.0 46.7 9.0C48.8 9.0 50.0 7.8 50.0 6.2C50.0 2.2 43.2 3.4 43.2 -0.1C43.2 -1.6 44.4 -2.4 46.3 -2.4C47.8 -2.4 49.3 -1.8 50.4 -0.5L54.3 -1.0C55.7 -1.9 57.3 -2.4 59.0 -2.4C61.7 -2.4 63.1 -1.0 63.1 1.1V3.5C61.7 3.0 59.9 2.8 58.3 2.8C55.7 2.8 54.2 3.8 54.2 5.8C54.2 7.8 55.7 9.0 57.7 9.0C60.6 9.0 63.1 7.1 63.1 4.4V8.5L69.3 8.5V-2.0V1.4C69.3 -1.2 71.4 -2.4 73.9 -2.4C76.3 -2.4 77.2 -0.9 77.2 1.7V8.5V1.4C77.2 -1.2 79.3 -2.4 81.7 -2.4C84.1 -2.4 85.1 -0.9 85.1 1.7V8.5"/><animate attributeName="opacity" dur="64s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.01;.99;1"/></g></svg>hssam</a>
 <nav id="menu" aria-label="주요 메뉴"><a href="#class">수업</a><a href="#play">놀이</a><a href="#notes">기록</a></nav>
 <nav id="nav" aria-label="도구"></nav>
 <div class="icons">
@@ -698,6 +698,7 @@ const rnd=n=>{const u=new Uint32Array(1),m=2**32-2**32%n;do crypto.getRandomValu
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 let toastT;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,3200)};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(calm()){const g=document.querySelector('.logo g');g.querySelectorAll('animateMotion,animate').forEach(e=>e.remove());g.setAttribute('transform','translate(0 -9)')}
 let ac;const wake=()=>{try{ac=ac||new AudioContext();ac.state==='suspended'&&ac.resume()}catch(e){}};
 addEventListener('pointerdown',wake);addEventListener('keydown',wake);
 const beep=(f,at=0,len=.12,v=.18)=>{if(!S.sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)};
