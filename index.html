@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oh Studio</title>
-<meta name="claude:search" content="Oh Studio는 초등학교 교실에서 큰 화면에 띄워 쓰는 도구 모음입니다. 수업에는 타이머·스톱워치, 랜덤 뽑기(번호 카드와 핀볼), 모둠 편성기, 점수판이 있고, 놀이에는 합이 10이 되게 묶는 텐 박스와 목표 시간에 멈추는 시간 맞히기가 있습니다. 첫 화면에서는 작은 점 하나가 선이 되고 별, 집, 나무로 바뀌며, 끌면 돌아갑니다. 기록에는 비밀번호로 여는 개인 메모가 있습니다. 모든 화면이 흰 여백에 가는 선과 주황색 점으로 그려져 있습니다.">
+<title>Ohssam</title>
+<meta name="claude:search" content="Ohssam은 초등학교 교실에서 큰 화면에 띄워 쓰는 도구 모음입니다. 수업에는 타이머·스톱워치, 랜덤 뽑기(번호 카드와 핀볼), 모둠 편성기, 점수판이 있고, 놀이에는 합이 10이 되게 묶는 텐 박스와 목표 시간에 멈추는 시간 맞히기가 있습니다. 첫 화면에서는 작은 점 하나가 선이 되고 별, 집, 나무로 바뀌며, 끌면 돌아갑니다. 기록에는 비밀번호로 여는 개인 메모가 있습니다. 모든 화면이 흰 여백에 가는 선과 주황색 점으로 그려져 있습니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Jost:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light;--ink:#1d2433;--sub:#596273;--line:#d6dae2;--ac:#2458c5;--dot:#e0621b;--serif:'Gowun Batang','Nanum Myeongjo',Batang,serif;--fig:Jost,Futura,'Century Gothic','IBM Plex Sans KR',sans-serif}
@@ -22,7 +22,7 @@ h1,h2,h3,p{margin:0;word-break:keep-all}
 .wrap{position:relative;max-width:1200px;margin:0 auto;padding:0 40px 40px}
 /* 머리 */
 header{position:relative;z-index:1;display:flex;align-items:center;gap:20px;padding:20px 0}
-.logo{font:500 27px/1 var(--fig);letter-spacing:-.015em;white-space:nowrap}
+.logo{font:500 27px/1 var(--fig);letter-spacing:-.015em;white-space:nowrap}.logo span{color:var(--dot)}
 #menu,#nav{display:flex;gap:2px}
 #nav{overflow-x:auto;scrollbar-width:none}
 #menu a,#nav a{position:relative;flex:none;min-height:48px;padding:0 12px;display:flex;align-items:center;font-size:17px;color:var(--sub);white-space:nowrap;transition:color .2s}
@@ -279,7 +279,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <body>
 <div class="wrap" id="wrap">
 <header>
-<a class="logo" href="#home">Oh Studio</a>
+<a class="logo" href="#home" aria-label="Ohssam"><span>O</span>hssam</a>
 <nav id="menu" aria-label="주요 메뉴"><a href="#class">수업</a><a href="#play">놀이</a><a href="#notes">기록</a></nav>
 <nav id="nav" aria-label="도구"></nav>
 <div class="icons">
@@ -387,7 +387,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <div id="zHost" class="two" hidden>
 <div class="stage" id="zStage">
 <div id="zShot" hidden><img alt="붙여 넣은 그림"><button type="button" id="zShotX" aria-label="그림 빼기">×</button></div>
-<div id="zLobby"><button type="button" id="zQr" aria-label="QR코드를 새 창으로 크게 보기"></button><div><p class="note">패드로 찍거나, Oh Studio의 퀴즈에서 번호를 넣어요</p><b class="zcode" id="zBig"></b><p id="zJoined"></p></div></div>
+<div id="zLobby"><button type="button" id="zQr" aria-label="QR코드를 새 창으로 크게 보기"></button><div><p class="note">패드로 찍거나, Ohssam의 퀴즈에서 번호를 넣어요</p><b class="zcode" id="zBig"></b><p id="zJoined"></p></div></div>
 <div id="zWait" hidden><h2 class="zask" id="zAsk1"></h2><img class="zpic" alt="질문 그림" hidden><div id="zOpts" hidden></div><div class="num" id="zCnt" role="status"></div><p id="zCntL"></p><div class="rail" id="zRail" aria-hidden="true"><i></i><b></b></div></div>
 <div id="zRes" hidden><h2 class="zask" id="zAsk2"></h2><img class="zpic" alt="질문 그림" hidden><div id="zSum"></div><div id="zRows"></div><p class="note" id="zTip"></p></div>
 </div>
