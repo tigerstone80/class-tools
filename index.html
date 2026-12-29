@@ -22,7 +22,9 @@ h1,h2,h3,p{margin:0;word-break:keep-all}
 .wrap{position:relative;max-width:1200px;margin:0 auto;padding:0 40px 40px}
 /* 머리 */
 header{position:relative;z-index:1;display:flex;align-items:center;gap:20px;padding:20px 0}
-.logo{font:500 27px/1 var(--fig);letter-spacing:-.015em;white-space:nowrap}.logo span{color:var(--dot)}
+.logo{font:500 27px/1 var(--fig);letter-spacing:-.015em;white-space:nowrap}
+/* 이름의 O. 첫 화면의 점처럼 작은 점이 선을 따라 천천히 돈다 */
+.logo svg{width:.84em;height:.84em;margin:0 .05em 0 -.05em;vertical-align:-.07em;overflow:visible}.logo circle{fill:var(--dot)}.logo .o{fill:none;stroke:var(--dot);stroke-width:2.5}.logo .h{opacity:.2}.logo .p{stroke:#fff;stroke-width:1}.logo g{animation:orbit 12s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.logo g{animation:none}}
 #menu,#nav{display:flex;gap:2px}
 #nav{overflow-x:auto;scrollbar-width:none}
 #menu a,#nav a{position:relative;flex:none;min-height:48px;padding:0 12px;display:flex;align-items:center;font-size:17px;color:var(--sub);white-space:nowrap;transition:color .2s}
@@ -279,7 +281,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <body>
 <div class="wrap" id="wrap">
 <header>
-<a class="logo" href="#home" aria-label="Ohssam"><span>O</span>hssam</a>
+<a class="logo" href="#home" aria-label="Ohssam"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle class="o" r="9"/><g><circle class="h" cy="-9" r="5.6"/><circle class="p" cy="-9" r="3.6"/></g></svg>hssam</a>
 <nav id="menu" aria-label="주요 메뉴"><a href="#class">수업</a><a href="#play">놀이</a><a href="#notes">기록</a></nav>
 <nav id="nav" aria-label="도구"></nav>
 <div class="icons">
