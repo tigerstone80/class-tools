@@ -163,6 +163,10 @@ main{scroll-margin-top:240px}
 #zShot{position:relative}#zShot[hidden]{display:none}#zShot{width:max-content;max-width:100%;margin:0 auto}#zShot img{display:block;max-width:100%;max-height:min(70vh,760px);border:1px solid var(--line);border-radius:12px;background:#fff}#zShotX{position:absolute;top:6px;right:6px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px}
 #zPrep>.side{flex:1 1 380px}#zPrep>.stage{flex:1 1 420px}#zPrep textarea{width:100%;min-height:min(420px,50vh);padding:16px 18px;border:1px solid #aab1bf;border-radius:14px;resize:vertical;font-size:18px;line-height:1.6;background:#fff;color:var(--ink)}#zPrep textarea:focus{outline:0;border-color:var(--ink)}
 #zList{display:grid;gap:14px;max-height:min(460px,56vh);margin:16px 0;padding:0;overflow:auto;list-style:none}#zList li{padding:0 4px 14px;border-bottom:1px solid var(--line)}#zList li>b{display:block;margin-bottom:8px;font-weight:500;font-size:18px;overflow-wrap:anywhere}#zList li>b i{margin-right:10px;font:400 22px var(--fig)}#zList div{display:flex;flex-wrap:wrap;gap:6px}#zList button{min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;text-align:left;overflow-wrap:anywhere}#zList button[aria-pressed=true]{border-color:var(--dot);background:#fbdcc9}
+/* 워드클라우드 */
+#zCl .zpic{max-height:24vh;margin-bottom:12px}#zCloud{position:relative;height:min(600px,calc(100vh - 250px));min-height:340px}#zAsk4:not(:empty)~#zCloud{height:min(600px,calc(100vh - 330px))}#zCl.has #zCloud{height:min(420px,calc(76vh - 270px));min-height:300px}#zCl>.note{margin-top:10px;text-align:center}#zCloud>p{position:absolute;inset:0;display:grid;place-content:center}#zCloud>p[hidden]{display:none}#zCloud>p::before{margin-bottom:18px}
+.zw{position:absolute;left:0;top:0;padding:0;border:0;background:none;font-weight:500;line-height:1.16;text-align:center;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;color:var(--c,var(--ink));transition:transform .7s cubic-bezier(.2,.8,.2,1),font-size .7s cubic-bezier(.2,.8,.2,1),color .4s,opacity .4s}.zw i{margin-left:.18em;font:400 .5em/1 var(--fig);vertical-align:.55em;opacity:.75}.zw:hover,.zw:focus-visible{text-decoration:line-through;text-decoration-thickness:.06em}
+.zq .wide{grid-column:1/-1}.zq .wide span{display:block;font-size:15px;color:var(--sub)}#zGoC[hidden]{display:none}
 #zTip{margin-top:14px;text-align:center}#zMini b{font:500 24px var(--fig);color:var(--ink);letter-spacing:.04em}
 #zStu{max-width:640px;margin:2vh auto 0;display:flex;flex-direction:column;gap:18px;text-align:center}
 #zBody{display:grid;gap:14px}.zpick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.zpick button{min-height:92px;padding:10px;border:1px solid #aab1bf;border-radius:16px;background:#fff;font-size:21px;overflow-wrap:anywhere}.zpick b{display:block;font:400 38px/1.15 var(--fig)}.zpick.bare{grid-template-columns:repeat(4,1fr)}.zpick.bare button{min-height:76px;padding:4px}.zpick.big{grid-template-columns:1fr 1fr}.zpick.big button{min-height:min(30vh,200px);font-size:clamp(34px,9vw,64px)}.zpick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -391,18 +395,20 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 <div id="zShot" hidden><img alt="붙여 넣은 그림"><button type="button" id="zShotX" aria-label="그림 빼기">×</button></div>
 <div id="zLobby"><button type="button" id="zQr" aria-label="QR코드를 새 창으로 크게 보기"></button><div><p class="note">패드로 찍거나, Ohssam의 퀴즈에서 번호를 넣어요</p><b class="zcode" id="zBig"></b><p id="zJoined"></p></div></div>
 <div id="zWait" hidden><h2 class="zask" id="zAsk1"></h2><img class="zpic" alt="질문 그림" hidden><div id="zOpts" hidden></div><div class="num" id="zCnt" role="status"></div><p id="zCntL"></p><div class="rail" id="zRail" aria-hidden="true"><i></i><b></b></div></div>
+<div id="zCl" hidden><h2 class="zask" id="zAsk4"></h2><img class="zpic" alt="질문 그림" hidden><div id="zCloud"><p class="zbig wait">답을 기다리고 있어요</p></div><p class="note" id="zClN" role="status"></p></div>
 <div id="zRes" hidden><h2 class="zask" id="zAsk2"></h2><img class="zpic" alt="질문 그림" hidden><div id="zSum"></div><div id="zRows"></div><p class="note" id="zTip"></p></div>
 </div>
 <div class="side" id="zSide">
 <button type="button" class="go" id="zShow">답 공개</button>
 <div id="zLaunch" class="side">
-<div id="zDeck"><button type="button" class="go" id="zGo"></button><p id="zGoT"></p><div id="zDots" aria-label="준비한 문제 고르기"></div></div>
+<div id="zDeck"><button type="button" class="go" id="zGo"></button><button type="button" class="sec" id="zGoC">워드클라우드로 내기</button><p id="zGoT"></p><div id="zDots" aria-label="준비한 문제 고르기"></div></div>
 <div id="zQuick"><h2 id="zQh"></h2><p class="note" id="zQn"></p>
 <button type="button" id="zPicB"><b>그림 넣기</b><span>캡처한 뒤 누르거나 Ctrl+V</span></button><p class="zerr" id="zErr5" role="alert"></p>
-<div class="zq"><button type="button" data-z="ox"><b>O / X</b></button><button type="button" data-z="yn"><b>찬성 / 반대</b></button><button type="button" data-z="text"><b>짧은 글</b></button></div>
+<div class="zq"><button type="button" data-z="ox"><b>O / X</b></button><button type="button" data-z="yn"><b>찬성 / 반대</b></button><button type="button" data-z="text"><b>짧은 글</b></button><button type="button" data-z="cloud" class="wide"><b>워드클라우드</b><span>쓴 답이 화면에 바로바로 나와요</span></button></div>
 <div class="zn"><span>번호로 고르기</span><div><button type="button" data-z="2">2</button><button type="button" data-z="3">3</button><button type="button" data-z="4">4</button><button type="button" data-z="5">5</button><button type="button" data-z="6">6</button><button type="button" data-z="7">7</button><button type="button" data-z="8">8</button></div></div></div>
 <div class="zadd"><button type="button" id="zFileB"><b>그림 파일</b><span>저장한 그림 고르기</span></button><button type="button" id="zPrepB"><b id="zPrepT"></b><span>한꺼번에 붙여 넣기</span></button><input type="file" id="zFile" accept="image/*" hidden></div>
 </div>
+<button type="button" class="sec" id="zBackW" hidden></button>
 <div class="zmore"><button type="button" class="sec" id="zWho"></button><button type="button" class="sec" id="zNext">QR코드 보기</button></div>
 <p class="note" id="zMini"></p>
 </div></div>
@@ -888,28 +894,47 @@ const zMark=first=>{const{pub,a}=Z.R,p={};if(!pub?.q)return;for(const[d,{v}]of O
   if(Object.keys(p).length)zPatch(`quiz/${Z.code}/at/${Z.host}`,p).catch(()=>Object.entries(p).forEach(([d,{v}])=>Z.marked.delete(pub.q+d+v)))};
 const zOrder=()=>{const{pub,a}=Z.R;return Object.entries(a?.[pub.q]||{}).map(([d,{n,v}])=>{const t=zMarks(d,v).map(m=>m.t).filter(Boolean);return{d,n,v,k:zNorm(v),t:t.length&&pub.t?Math.max(0,Math.min(...t)-pub.t):null}}).sort((x,y)=>(x.t??1/0)-(y.t??1/0)||x.n.localeCompare(y.n,'ko',{numeric:true}))};
 const zTook=t=>t===null?'':t<59950?(t/1000).toFixed(1)+'초':`${Math.floor(Math.round(t/1000)/60)}분 ${Math.round(t/1000)%60}초`;
+/* 워드클라우드: 같은 답은 하나로 모아 많을수록 크게 쓴다. 큰 말부터 가운데에 놓고 소용돌이를 따라 빈자리를 찾는다.
+   숨긴 말은 방 안의 hide(선생님만 읽음)에 두어 TV와 휴대폰에서 함께 사라진다 */
+const zW={sig:'',el:new Map(),size:new Map()};
+const zWords=()=>{const off=new Set(Object.values(Z.R.hide||{})),m=new Map();for(const o of zOrder()){if(off.has(o.k))continue;const w=m.get(o.k)||{k:o.k,v:o.v,c:0};w.c++;m.set(o.k,w)}return[...m.values()].sort((a,b)=>b.c-a.c)};
+const zWHtml=w=>esc(w.v)+(w.c>1?`<i>${w.c}</i>`:'');
+/* 글자 크기 100px일 때의 너비와 높이. 긴 답은 여러 줄로 접는다 */
+const zWSize=w=>{const h=zWHtml(w);if(!zW.size.has(h)){const e=document.createElement('span');e.className='zw';e.style.cssText='visibility:hidden;font-size:100px;width:max-content;max-width:9em;transition:none';e.innerHTML=h;$('zCloud').append(e);const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();zW.size.set(h,[Math.ceil(b.width)/100+.06,e.offsetHeight/100]);e.remove()}return zW.size.get(h)};
+const zPlace=(l,W,H)=>{const top=Math.max(4,l[0]?.c||0);for(let u=Math.min(H*.2,W*.13);;u*=.93){const put=[];let ok=true;
+    for(const w of l){const f=u*(1+2.2*(w.c-1)/(top-1)),[a,b]=zWSize(w),x=a*f+f*.22+6,y=b*f+4;let at=null;for(let t=0;t<900;t++){const q=t/900,g=t*.35,cx=W/2+Math.cos(g)*q*W*.5,cy=H/2+Math.sin(g)*q*H*.5;if(cx-x/2<0||cx+x/2>W||cy-y/2<0||cy+y/2>H)continue;if(put.every(o=>Math.abs(o.x-cx)*2>=o.w+x||Math.abs(o.y-cy)*2>=o.h+y)){at={w:x,h:y,x:cx,y:cy,f,k:w};break}}if(!at){ok=false;break}put.push(at)}
+    if(ok||u<7)return put}};
+const zCloud=()=>{const box=$('zCloud'),l=zWords(),W=box.clientWidth,H=box.clientHeight;box.firstElementChild.hidden=!!l.length;if(!W||!H)return;const sig=Z.R.pub.q+W+'x'+H+JSON.stringify(l);if(sig===zW.sig)return;zW.sig=sig;const seen=new Set();
+  for(const p of zPlace(l,W,H)){const w=p.k,id=Z.R.pub.q+w.k,[a,b]=zWSize(w);seen.add(id);let e=zW.el.get(id);const isNew=!e;if(isNew){e=document.createElement('button');e.type='button';e.className='zw';e.dataset.w=w.k;e.style.cssText=`opacity:0;font-size:${p.f*.3}px;transform:translate(${W/2}px,${H/2}px)`;zW.el.set(id,e);box.append(e)}
+    const h=zWHtml(w);if(e.innerHTML!==h)e.innerHTML=h;e.setAttribute('aria-label',`${w.v} ${w.c}명, 누르면 숨기기`);if(isNew)e.offsetWidth;let n=0;for(const c of w.k)n=n*31+c.charCodeAt(0)>>>0;
+    e.style.width=a+'em';e.style.opacity=1;e.style.fontSize=p.f+'px';e.style.transform=`translate(${p.x-a*p.f/2}px,${p.y-b*p.f/2}px)`;e.style.setProperty('--c',w.c>1&&w.c===l[0].c?'var(--dot)':['var(--ink)','var(--ac)','#5b6475'][n%3])}
+  for(const[id,e]of zW.el)if(!seen.has(id)){e.remove();zW.el.delete(id)}};
+$('zCloud').onclick=e=>{const b=e.target.closest('.zw');if(b)zPub({['hide/'+Date.now().toString(36)+rnd(1000)]:b.dataset.w},'quiz/'+Z.code)};
+$('zBackW').onclick=()=>zPub({hide:null},'quiz/'+Z.code);
+addEventListener('resize',()=>{if(view==='quiz'&&Z.mode==='host'&&!$('zCl').hidden)zCloud()});document.fonts?.addEventListener?.('loadingdone',()=>{zW.size.clear();zW.sig='';if(Z.mode==='host'&&!$('zCl').hidden)zCloud()});
 const zHost=()=>{if(Z.mode!=='host')return;const{pub,who,a}=Z.R,st=!pub.q?'set':pub.open?'get':'res',in_=zLen(who),n=zLen(a?.[pub.q]);
-  const shot=!!Z.shot&&st!=='get';$('zShot').hidden=!shot;$('zLobby').hidden=st!=='set'||shot;$('zWait').hidden=st!=='get';$('zRes').hidden=st!=='res'||shot;$('zLaunch').hidden=st==='get';$('zShow').hidden=st!=='get';$('zNext').hidden=$('zWho').hidden=st!=='res';$('zMini').hidden=st==='set';
+  const shot=!!Z.shot&&st!=='get',cl=!!pub.cloud&&!shot&&(st==='get'||st==='res'&&!Z.rows);$('zCl').hidden=!cl;$('zCl').classList.toggle('has',!!pub.img);$('zShow').textContent=pub.cloud?'답 그만 받기':'답 공개';$('zShot').hidden=!shot;$('zLobby').hidden=st!=='set'||shot;$('zWait').hidden=st!=='get'||cl;$('zRes').hidden=st!=='res'||shot||cl;$('zLaunch').hidden=st==='get';$('zShow').hidden=st!=='get';$('zNext').hidden=$('zWho').hidden=st!=='res';$('zMini').hidden=st==='set';
   $('zBig').textContent=Z.code;$('zJoined').innerHTML=`들어온 학생 <b>${in_}</b>명`;$('zMini').innerHTML=`방 번호 <b>${Z.code}</b> · 들어온 학생 ${in_}명`;zPic(pub);zDeck();
-  $('zAsk1').textContent=$('zAsk2').textContent=pub.text||'';
+  $('zAsk1').textContent=$('zAsk2').textContent=$('zAsk4').textContent=pub.text||'';
+  const gone=pub.cloud?new Set(Object.values(Z.R.hide||{})).size:0;$('zBackW').hidden=!gone;$('zBackW').textContent=`숨긴 말 ${gone}개 되돌리기`;if(cl){zCloud();$('zClN').textContent=`${Math.max(in_,n)}명 가운데 ${n}명이 냈어요${n?' · 말을 누르면 숨겨요':''}`}
   if(st==='get'){const o=pub.opt&&!pub.big&&!pub.img?pub.opt:[],h=o.map((t,i)=>`<p><i>${i+1}</i>${esc(t)}</p>`).join('');$('zOpts').hidden=!h;if($('zOpts').innerHTML!==h)$('zOpts').innerHTML=h;$('zWait').classList.toggle('has',!!(h||pub.img));$('zCnt').textContent=n;$('zCntL').textContent=`${Math.max(in_,n)}명 가운데 ${n}명이 냈어요`;$('zRail').style.setProperty('--p',n/Math.max(1,in_,n))}
-  if(st==='res'){const ans=pub.ans||[],l=zOrder().filter(o=>!Z.hide.has(o.d)),lab=v=>pub.kind==='text'?v:pub.big?pub.opt?.[v-1]||v:('①②③④⑤⑥⑦⑧⑨⑩'[v-1]||v)+(pub.opt?.[v-1]?' '+pub.opt[v-1]:'');
+  if(st==='res'){const ans=pub.ans||[],off=new Set(Object.values(Z.R.hide||{})),l=zOrder().filter(o=>!Z.hide.has(o.d)&&!off.has(o.k)),lab=v=>pub.kind==='text'?v:pub.big?pub.opt?.[v-1]||v:('①②③④⑤⑥⑦⑧⑨⑩'[v-1]||v)+(pub.opt?.[v-1]?' '+pub.opt[v-1]:'');
     /* 출석번호와 헷갈리지 않게 고른 번호는 동그라미 숫자로 쓴다 */
     /* 고르기는 보기마다 몇 명인지 위에 함께 보인다. 아무도 고르지 않은 보기도 정답으로 누를 수 있다 */
     const sum=pub.kind==='pick'?Array.from({length:pub.n},(_,i)=>String(i+1)).map(k=>`<button type="button" data-k="${k}" aria-pressed="${ans.includes(k)}">${esc(lab(k))}<b>${l.filter(o=>o.k===k).length}</b></button>`).join(''):'';if($('zSum').innerHTML!==sum)$('zSum').innerHTML=sum;
     const h=l.map((o,i)=>`<div class="zline"><button type="button" class="zrow" data-k="${esc(o.k)}" aria-pressed="${ans.includes(o.k)}"><i>${i+1}</i><b>${S.zNames?esc(/^\d+$/.test(o.n)?o.n+'번':o.n):''}</b><span>${esc(lab(o.v))}</span><time>${zTook(o.t)}</time></button>${pub.kind==='text'?`<button type="button" class="zx" data-x="${esc(o.d)}" aria-label="이 답 가리기">×</button>`:''}</div>`).join('')||'<p class="none">낸 답이 없어요</p>';
-    $('zRows').classList.toggle('many',l.length>8);$('zRows').style.setProperty('--r',Math.ceil(l.length/2));if($('zRows').innerHTML!==h)$('zRows').innerHTML=h;$('zTip').textContent=pub.show?'정답: '+pub.show:!l.length||ans.length?'':'정답을 누르면 색이 바뀌고, 학생 패드에도 알려 줘요';$('zWho').textContent=S.zNames?'이름 숨기기':'이름 보이기'}};
+    $('zRows').classList.toggle('many',l.length>8);$('zRows').style.setProperty('--r',Math.ceil(l.length/2));if($('zRows').innerHTML!==h)$('zRows').innerHTML=h;$('zTip').textContent=pub.cloud?'':pub.show?'정답: '+pub.show:!l.length||ans.length?'':'정답을 누르면 색이 바뀌고, 학생 패드에도 알려 줘요';$('zWho').textContent=pub.cloud?Z.rows?'워드클라우드 보기':'누가 썼는지 보기':S.zNames?'이름 숨기기':'이름 보이기'}};
 /* 문제 내기: 그림, 질문, 지난 답 지우기를 한 번에 보낸다. 정답은 공개할 때까지 선생님만 읽는 곳(key)에 둔다 */
-const zAsk=async(q,img='',more={})=>{if(Z.busy||Z.R.pub?.open)return false;Z.busy=true;const p=Z.R.pub,c=(p.c||0)+1,o=q.o||[],n=o.length||q.n||null,id='q'+c;Z.hide.clear();
-  const pub={at:p.at,c,q:id,kind:q.k,n,opt:o.length?o:null,big:q.big||null,text:q.t||'',img:img?id:null,open:true,t:{'.sv':'timestamp'}},key=q.a?.length?{ans:q.a.map(zNorm),show:q.k==='text'?q.a.join(', '):null}:null;
-  try{return await zPub({[Z.code+'/pub']:pub,[Z.code+'/a']:null,[Z.code+'/at']:null,[Z.code+'/key']:key,[Z.code+'i']:img?{pub:{q:id,d:img}}:null,...more},'quiz')}finally{Z.busy=false}};
+const zAsk=async(q,img='',more={})=>{if(Z.busy||Z.R.pub?.open)return false;Z.busy=true;const p=Z.R.pub,c=(p.c||0)+1,o=q.o||[],n=o.length||q.n||null,id='q'+c;Z.hide.clear();Z.rows=false;
+  const pub={at:p.at,c,q:id,kind:q.k,n,opt:o.length?o:null,big:q.big||null,cloud:q.cloud||null,text:q.t||'',img:img?id:null,open:true,t:{'.sv':'timestamp'}},key=q.a?.length&&!q.cloud?{ans:q.a.map(zNorm),show:q.k==='text'?q.a.join(', '):null}:null;
+  try{return await zPub({[Z.code+'/pub']:pub,[Z.code+'/a']:null,[Z.code+'/at']:null,[Z.code+'/hide']:null,[Z.code+'/key']:key,[Z.code+'i']:img?{pub:{q:id,d:img}}:null,...more},'quiz')}finally{Z.busy=false}};
 const zNow=()=>Math.min(Z.N.i||0,(Z.N.list||[]).length);
-const zDeck=()=>{const l=Z.N.list||[],i=zNow(),q=l[i],shot=!!Z.shot;$('zDeck').hidden=!l.length||shot;$('zGo').hidden=!q;$('zGo').textContent=i?'다음 문제 내기':'첫 문제 내기';$('zGoT').textContent=q?`${i+1}. ${q.t}`:'준비한 문제를 모두 냈어요. 번호를 누르면 다시 낼 수 있어요.';
+const zDeck=()=>{const l=Z.N.list||[],i=zNow(),q=l[i],shot=!!Z.shot;$('zDeck').hidden=!l.length||shot;$('zGo').hidden=!q;$('zGoC').hidden=q?.k!=='text';$('zGo').textContent=i?'다음 문제 내기':'첫 문제 내기';$('zGoT').textContent=q?`${i+1}. ${q.t}`:'준비한 문제를 모두 냈어요. 번호를 누르면 다시 낼 수 있어요.';
   const h=l.map((x,k)=>`<button type="button" data-i="${k}" aria-pressed="${k===i}"${k<i?' class="old"':''} aria-label="${k+1}번 문제">${k+1}</button>`).join('');if($('zDots').innerHTML!==h)$('zDots').innerHTML=h;
   $('zQh').textContent=shot?'이 그림으로 바로 내기':'바로 내기';$('zQn').textContent=shot?'답하는 방법을 누르면 학생 패드에 그림이 보여요':'누르면 바로 답을 받아요. 질문은 말이나 PPT로 하세요';$('zPrepT').textContent=l.length?'문제 고치기':'문제 준비하기'};
-$('zGo').onclick=()=>{const i=zNow(),q=Z.N.list?.[i];if(q)zAsk(q,'',{'next/i':i+1})};
+const zGoNow=m=>{const i=zNow(),q=Z.N.list?.[i];if(q)zAsk({...q,...m},'',{'next/i':i+1})};$('zGo').onclick=()=>zGoNow();$('zGoC').onclick=()=>zGoNow({cloud:true});
 $('zDots').onclick=e=>{const b=e.target.closest('button');if(b)zPub({i:+b.dataset.i},'quiz/next')};
-$('zQuick').onclick=async e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z,q=z==='ox'?{k:'pick',big:true,o:['O','X']}:z==='yn'?{k:'pick',big:true,o:['찬성','반대']}:z==='text'?{k:'text'}:{k:'pick',n:+z};if(await zAsk(q,Z.shot))zShot('')};
+$('zQuick').onclick=async e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z,q=z==='ox'?{k:'pick',big:true,o:['O','X']}:z==='yn'?{k:'pick',big:true,o:['찬성','반대']}:z==='text'?{k:'text'}:z==='cloud'?{k:'text',cloud:true}:{k:'pick',n:+z};if(await zAsk(q,Z.shot))zShot('')};
 $('zShow').onclick=()=>{const k=Z.R.key;zPub({'pub/open':false,'pub/ans':k?.ans||null,'pub/show':k?.show||null},'quiz/'+Z.code)};
 /* 새 창으로 띄우므로 낸 답과 진행은 그대로 있다 */
 $('zQr').onclick=$('zNext').onclick=()=>qrOpen($('zQr'),'oh-quiz-qr',t=>$('zSt').textContent=t);
@@ -941,8 +966,8 @@ $('zPrepB').onclick=()=>zPrep();$('zPrepX').onclick=zBack;$('zSrc').oninput=()=>
 $('zList').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const a=Z.draft[b.dataset.q],k=b.dataset.o;a.a=a.a.includes(k)?a.a.filter(x=>x!==k):a.big?[k]:[...a.a,k].sort((x,y)=>x-y);zList()};
 $('zSave').onclick=async()=>{const n=Z.draft.length?{list:Z.draft,src:$('zSrc').value.slice(0,20000),i:$('zSrc').value.startsWith((Z.N.src||'').trimEnd())&&Z.N.src?Math.min(zNow(),Z.draft.length):0}:null;$('zErr4').textContent='';try{await C.put('quiz/next',Z.s,n);Z.N=n?JSON.parse(JSON.stringify(n)):{};zBack()}catch(e){$('zErr4').textContent='저장하지 못했어요. 인터넷 연결을 확인해 주세요'}};
 $('zAi').onclick=async()=>{const t='초등학생에게 낼 문제를 5개 만들어 줘. 주제: (여기에 주제를 적기)\n아래 형식만 지키고 다른 설명은 쓰지 마. 문제 사이는 한 줄 띄우고, 정답 보기 끝에 *를 붙여.\n\n우리나라의 수도는?\n1. 부산\n2. 서울*\n3. 대구\n\n물이 끓는 온도는?\n답: 100도\n\n지구는 둥글다. (O)';try{await navigator.clipboard.writeText(t);$('zAi').textContent='복사했어요. AI에게 붙여 넣으세요'}catch(e){$('zAi').textContent='복사하지 못했어요'}setTimeout(()=>$('zAi').textContent='AI에게 부탁할 말 복사',2600)};
-$('zWho').onclick=()=>{S.zNames=!S.zNames;save();zHost()};
-$('zSum').onclick=$('zRows').onclick=e=>{const x=e.target.closest('[data-x]'),b=e.target.closest('[data-k]');if(x){Z.hide.add(x.dataset.x);return zHost()}if(!b)return;const k=b.dataset.k,a=Z.R.pub.ans||[],n=a.includes(k)?a.filter(v=>v!==k):[...a,k];zPub({ans:n.length?n:null})};
+$('zWho').onclick=()=>{if(Z.R.pub.cloud){Z.rows=!Z.rows;return zHost()}S.zNames=!S.zNames;save();zHost()};
+$('zSum').onclick=$('zRows').onclick=e=>{const x=e.target.closest('[data-x]'),b=e.target.closest('[data-k]');if(x){Z.hide.add(x.dataset.x);return zHost()}if(!b||Z.R.pub.cloud)return;const k=b.dataset.k,a=Z.R.pub.ans||[],n=a.includes(k)?a.filter(v=>v!==k):[...a,k];zPub({ans:n.length?n:null})};
 $('zEnd').onclick=async()=>{const s=Z.s;try{await zPatch('quiz',{[Z.code]:null,[Z.code+'i']:null},s);zQuit('답을 모두 지우고 끝냈어요')}catch(e){$('zSt').textContent='끝내지 못했어요. 인터넷 연결을 확인해 주세요'}};
 
 /* 학생 */
@@ -952,9 +977,9 @@ $('zJoin').onsubmit=async e=>{e.preventDefault();const b=$('zIn'),c=$('zCode').v
   try{await zEnter(c,n)}catch(x){$('zErr').textContent=x.say||(/^db40/.test(x.code)?'아직 들어갈 수 없는 방이에요. 선생님께 알려 주세요':'인터넷 연결을 확인해 주세요')}finally{b.disabled=false}};
 const zStu=()=>{if(Z.mode!=='stu')return;const p=Z.R.pub,mine=p.q&&Z.me.sent[p.q],st=!p.q?'wait':p.open?(mine&&!Z.edit?'sent':'ask'):'done',key=[st,p.q,mine,p.ans,Z.edit].join('|');if(key===Z.drawn)return;Z.drawn=key;
   zPic(p);$('zMe').textContent=`${Z.me.name} · 방 ${Z.code}`;$('zAsk3').textContent=st==='wait'?'':p.text||'';$('zErr3').textContent='';const show=v=>p.kind==='pick'?p.big?esc(p.opt?.[v-1]||''):`${v}번${p.opt?.[v-1]?' '+esc(p.opt[v-1]):''}`:esc(v),big=(t,w)=>`<p class="zbig${w?' wait':''}">${t}</p>`;
-  $('zBody').innerHTML=st==='wait'?big('질문을 기다리고 있어요',1):st==='sent'?big('답을 냈어요')+`<p>내 답: <b>${show(mine)}</b></p><div class="btns"><button type="button" class="sec" id="zFix">답 고치기</button></div>`:
-    st==='ask'?(p.kind==='pick'?`<div class="zpick${p.big?' big':p.opt?'':' bare'}">${Array.from({length:p.n},(_,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${mine===String(i+1)}">${p.big?'':`<b>${i+1}</b>`}${esc(p.opt?.[i]||'')}</button>`).join('')}</div>`:`<form id="zForm"><input id="zAns" maxlength="40" autocomplete="off" aria-label="내 답" placeholder="답을 써요" value="${esc(mine||'')}"><button class="go">내기</button></form>`):
-    p.ans?.length?big(!mine?'정답이 나왔어요':p.ans.includes(zNorm(mine))?'맞았어요!':'아쉬워요')+(mine?`<p>내 답: <b>${show(mine)}</b></p>`:'')+(p.kind==='pick'?`<p>정답: <b>${p.ans.map(show).join(', ')}</b></p>`:p.show?`<p>정답: <b>${esc(p.show)}</b></p>`:''):big(mine?'답이 공개됐어요. 앞 화면을 보세요':'답 받기가 끝났어요. 앞 화면을 보세요')+(mine?`<p>내 답: <b>${show(mine)}</b></p>`:'')};
+  $('zBody').innerHTML=st==='wait'?big('질문을 기다리고 있어요',1):st==='sent'?big(p.cloud?'답이 앞 화면에 나왔어요':'답을 냈어요')+`<p>내 답: <b>${show(mine)}</b></p><div class="btns"><button type="button" class="sec" id="zFix">답 고치기</button></div>`:
+    st==='ask'?(p.kind==='pick'?`<div class="zpick${p.big?' big':p.opt?'':' bare'}">${Array.from({length:p.n},(_,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${mine===String(i+1)}">${p.big?'':`<b>${i+1}</b>`}${esc(p.opt?.[i]||'')}</button>`).join('')}</div>`:`<form id="zForm"><input id="zAns" maxlength="40" autocomplete="off" aria-label="내 답" placeholder="${p.cloud?'떠오르는 말을 써요':'답을 써요'}" value="${esc(mine||'')}"><button class="go">내기</button></form>${p.cloud?'<p class="note">쓴 답은 앞 화면에 바로 나와요</p>':''}`):
+    p.ans?.length?big(!mine?'정답이 나왔어요':p.ans.includes(zNorm(mine))?'맞았어요!':'아쉬워요')+(mine?`<p>내 답: <b>${show(mine)}</b></p>`:'')+(p.kind==='pick'?`<p>정답: <b>${p.ans.map(show).join(', ')}</b></p>`:p.show?`<p>정답: <b>${esc(p.show)}</b></p>`:''):big(mine&&!p.cloud?'답이 공개됐어요. 앞 화면을 보세요':'답 받기가 끝났어요. 앞 화면을 보세요')+(mine?`<p>내 답: <b>${show(mine)}</b></p>`:'')};
 const zSend=async v=>{const q=Z.R.pub.q;if(Z.busy||!v)return;Z.busy=true;$('zErr3').textContent='';all('#zBody button').forEach(b=>b.disabled=true);
   try{await C.put(`quiz/${Z.code}/a/${q}/${zDev()}`,null,{n:Z.me.name,v});Z.me.sent={[q]:v};zKeep('oh-quiz',Z.me);Z.edit=false;zStu()}
   catch(e){$('zErr3').textContent=/^db40/.test(e.code)?'답 받기가 끝나서 내지 못했어요':'보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요';all('#zBody button').forEach(b=>b.disabled=false)}finally{Z.busy=false}};
