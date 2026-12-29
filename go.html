@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oh Studio</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;background:#fff;color:#1d2433;font:20px/1.5 "IBM Plex Sans KR",system-ui,sans-serif;text-align:center}
+i{width:14px;height:14px;border-radius:50%;background:#e0621b}
+button{min-height:52px;padding:0 28px;border:0;border-radius:26px;background:#1d2433;color:#fff;font:inherit}
+</style>
+</head>
+<body>
+<i></i><p id="m" role="status">이동하고 있어요</p><button id="b" type="button" hidden>다시 하기</button>
+<script>
+/* QR코드를 찍은 사람이 잠깐 거쳐 가는 쪽. 주소를 찾아 접속을 한 번 세고 바로 넘겨준다.
+   주소는 선생님 계정만 넣을 수 있고(Firebase 규칙), 이름이나 개인 정보는 남기지 않는다. 같은 기기는 한 번만 센다 */
+const DB='https://oh-studio-ed538-default-rtdb.asia-southeast1.firebasedatabase.app',id=location.hash.slice(1),m=document.getElementById('m'),b=document.getElementById('b');
+const dev=()=>{const k='oh-quiz-dev';let d='';try{d=localStorage.getItem(k)||''}catch(e){}if(d.length!==32){d=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem(k,d)}catch(e){}}return d};
+const go=async()=>{b.hidden=true;m.textContent='이동하고 있어요';
+  try{if(!/^u[a-z0-9]{6}$/.test(id))throw 0;const r=await fetch(`${DB}/quiz/${id}/pub/url.json`);if(!r.ok)throw 1;const v=await r.json();if(!v)throw 0;const u=new URL(v);if(!/^https?:$/.test(u.protocol))throw 0;
+    /* 세지 못해도 이동은 막지 않는다 */
+    await Promise.race([fetch(`${DB}/quiz/${id}/who/${dev()}.json`,{method:'PUT',body:'"1"',keepalive:true}).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);location.replace(u.href)}
+  catch(e){m.textContent=e===0?'지금은 쓰지 않는 QR코드예요':'인터넷 연결을 확인해 주세요';b.hidden=e===0}};
+b.onclick=go;go();
+</script>
+</body>
+</html>
